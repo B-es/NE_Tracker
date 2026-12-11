@@ -7,6 +7,14 @@ build/
 dist/
 .build_test/
 .size_probes/
+.check_*/
+bin/
+obj/
+.vs/
+*.user
+*.suo
+artifacts/
+smoke-result.txt
 .coverage
 htmlcov/
 .mypy_cache/

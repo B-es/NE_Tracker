@@ -1,0 +1,29 @@
+<Window x:Class="NeTracker.AnalyticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NE_Tracker — аналитика" Icon="Assets/NE_Tracker.ico" Width="1120" Height="760" WindowStartupLocation="CenterOwner">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="АНАЛИТИКА" Style="{StaticResource Eyebrow}"/>
+                <TextBlock Text="Прогресс и причины" FontSize="22" FontWeight="SemiBold"/>
+            </StackPanel>
+            <Button Content="Обновить" Click="Refresh_Click" DockPanel.Dock="Right" HorizontalAlignment="Right" Padding="14,7"/>
+        </DockPanel>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="С" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="0,0,6,0"/>
+            <DatePicker x:Name="StartDate" Width="130" Margin="0,0,12,0"/>
+            <TextBlock Text="По" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="0,0,6,0"/>
+            <DatePicker x:Name="EndDate" Width="130" Margin="0,0,12,0"/>
+            <Button Content="Применить" Click="Refresh_Click" Padding="14,5"/>
+        </WrapPanel>
+        <UniformGrid Grid.Row="2" Columns="5" Margin="0,0,0,12" x:Name="KpiPanel"/>
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="ContentPanel"/>
+        </ScrollViewer>
+    </Grid>
+</Window>
