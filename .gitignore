@@ -6,6 +6,7 @@ __pycache__/
 build/
 dist/
 .build_test/
+.size_probes/
 .coverage
 htmlcov/
 .mypy_cache/
