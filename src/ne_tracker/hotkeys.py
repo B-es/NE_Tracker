@@ -49,7 +49,10 @@ def bindings_for(
     if not enabled:
         return {}
     if phase in (AttemptPhase.IDLE, AttemptPhase.RUNNING):
-        return {VK_NUMPAD0: HotkeyAction.TIMER}
+        return {
+            VK_NUMPAD0: HotkeyAction.TIMER,
+            VK_RETURN: HotkeyAction.TIMER,
+        }
     if phase is not AttemptPhase.REGISTERING:
         return {}
     if step is RegistrationStep.STAGE:

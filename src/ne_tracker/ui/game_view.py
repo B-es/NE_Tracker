@@ -73,7 +73,7 @@ class GameView(QWidget):
         self.timer_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.timer_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         panel_layout.addWidget(self.timer_label)
-        self.hint_label = QLabel("Num 0 — старт/стоп · 1–4 — этап · Enter — далее")
+        self.hint_label = QLabel("Num 0 / Enter — старт/стоп · 1–4 — этап · Enter — далее")
         self.hint_label.setObjectName("hint")
         self.hint_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.hint_label.setWordWrap(True)
@@ -100,7 +100,9 @@ class GameView(QWidget):
         self.listener_button.setObjectName("listener")
         self.listener_button.setCheckable(True)
         self.listener_button.toggled.connect(self.listener_toggled.emit)
-        self.listener_button.setToolTip("Включить или приостановить глобальное прослушивание NumPad")
+        self.listener_button.setToolTip(
+            "Включить или приостановить глобальное прослушивание NumPad и Enter"
+        )
         controls.addWidget(self.new_button)
         controls.addWidget(self.finish_button)
         controls.addWidget(self.history_button)

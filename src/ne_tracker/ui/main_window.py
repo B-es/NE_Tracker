@@ -196,7 +196,7 @@ class MainWindow(QMainWindow):
         self.controller = AttemptController(session, self.attempt_service)
         self.listener_enabled = True
         self.refresh_session(enable_listener=True)
-        self.game_view.show_message("Сессия начата. NumPad 0 запускает таймер.")
+        self.game_view.show_message("Сессия начата. NumPad 0 или Enter запускает таймер.")
 
     def finish_session(self) -> None:
         if self.session is None:

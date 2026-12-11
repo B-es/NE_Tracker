@@ -14,11 +14,17 @@ from ne_tracker.hotkeys import (
 )
 
 
-def test_game_mode_only_uses_numpad_zero():
+def test_game_mode_uses_numpad_zero_and_enter():
     bindings = bindings_for(AttemptPhase.IDLE, None, enabled=True)
-    assert bindings == {VK_NUMPAD0: HotkeyAction.TIMER}
+    assert bindings == {
+        VK_NUMPAD0: HotkeyAction.TIMER,
+        VK_RETURN: HotkeyAction.TIMER,
+    }
     running = bindings_for(AttemptPhase.RUNNING, None, enabled=True)
-    assert running == {VK_NUMPAD0: HotkeyAction.TIMER}
+    assert running == {
+        VK_NUMPAD0: HotkeyAction.TIMER,
+        VK_RETURN: HotkeyAction.TIMER,
+    }
 
 
 def test_registration_steps_do_not_register_numpad_zero():
