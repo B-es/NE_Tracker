@@ -5,6 +5,21 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+.build_test/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.log
 *.db
 *.db-wal
 *.db-shm
+*.db-journal
+
+# Raw SDD chat transcripts remain local; requirement/design/plan are tracked.
+.kunsdd/**/chat/
+
+# Streamlit secrets must never be committed.
+.streamlit/secrets.toml
