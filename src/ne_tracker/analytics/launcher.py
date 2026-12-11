@@ -8,6 +8,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from PySide6.QtCore import (
+    QCoreApplication,
     QObject,
     QProcess,
     QProcessEnvironment,
@@ -35,12 +36,33 @@ def find_free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def build_command(port: int, *, compiled: bool | None = None) -> tuple[str, list[str]]:
+def resolve_program(application_file: str | None = None) -> str:
+    """Find the real executable, not Nuitka's synthetic python.exe path."""
+    candidates = [application_file]
+    if sys.argv:
+        candidates.append(sys.argv[0])
+    candidates.append(sys.executable)
+    for candidate in candidates:
+        if not candidate:
+            continue
+        path = Path(candidate)
+        if path.is_file():
+            return str(path.resolve())
+    return sys.executable
+
+
+def build_command(
+    port: int,
+    *,
+    compiled: bool | None = None,
+    executable: str | Path | None = None,
+) -> tuple[str, list[str]]:
     if compiled is None:
         compiled = is_compiled()
+    program = str(executable) if executable is not None else sys.executable
     if compiled:
-        return sys.executable, ["--analytics-server", "--port", str(port)]
-    return sys.executable, ["-m", "ne_tracker", "--analytics-server", "--port", str(port)]
+        return program, ["--analytics-server", "--port", str(port)]
+    return program, ["-m", "ne_tracker", "--analytics-server", "--port", str(port)]
 
 
 class AnalyticsLauncher(QObject):
@@ -106,7 +128,20 @@ class AnalyticsLauncher(QObject):
 
     def _prepare_process(self) -> None:
         assert self._port is not None
-        program, arguments = build_command(self._port)
+        application_file = QCoreApplication.applicationFilePath()
+        program = resolve_program(application_file)
+        if not program or not Path(program).is_file():
+            raise FileNotFoundError(
+                "Не найден исполняемый файл для запуска аналитики: "
+                f"{program or '<пусто>'}"
+            )
+        program, arguments = build_command(self._port, executable=program)
+        logger.info(
+            "Analytics runtime resolved: application_file=%s sys.executable=%s -> %s",
+            application_file,
+            sys.executable,
+            program,
+        )
         log_folder = logs_dir()
         log_folder.mkdir(parents=True, exist_ok=True)
         self._process.setProgram(program)
