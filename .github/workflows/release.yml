@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Тег релиза, например v0.3.0"
+        required: true
 
 permissions:
   contents: write
@@ -14,6 +19,19 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content src/NE_Tracker/NE_Tracker.csproj
+          $version = $project.Project.PropertyGroup.Version |
+              Where-Object { $_ } |
+              Select-Object -First 1
+          if (-not $version) { throw "Version is missing in NE_Tracker.csproj" }
+          "value=$version" >> $env:GITHUB_OUTPUT
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -26,8 +44,10 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: NE_Tracker v${{ steps.version.outputs.value }} — портативный трекер попыток
+          body_path: docs/release-v${{ steps.version.outputs.value }}.md
           files: |
             dist/release/*.zip
             dist/release/*.zip.sha256
-          generate_release_notes: true
           fail_on_unmatched_files: true

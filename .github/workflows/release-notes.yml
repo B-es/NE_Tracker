@@ -1,0 +1,52 @@
+name: Release notes
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Тег существующего релиза, например v0.3.0"
+        required: true
+        default: "v0.3.0"
+  push:
+    paths:
+      - "docs/release-v*.md"
+      - ".github/workflows/release-notes.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/NE_Tracker/NE_Tracker.csproj | head -n1)
+          test -n "$version"
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Update release description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          version="${{ steps.version.outputs.value }}"
+          tag="${INPUT_TAG:-v$version}"
+          notes="docs/release-v$version.md"
+          test -f "$notes"
+
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag does not exist yet, skipping."
+            exit 0
+          fi
+
+          gh release edit "$tag" \
+            --title "NE_Tracker v$version — портативный трекер попыток" \
+            --notes-file "$notes"
