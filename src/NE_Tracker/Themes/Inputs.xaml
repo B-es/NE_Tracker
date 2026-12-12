@@ -201,12 +201,43 @@
                 <Grid x:Name="PART_MonthView"
                       Grid.Row="1"
                       HorizontalAlignment="Center"
-                      VerticalAlignment="Center"/>
+                      VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                </Grid>
                 <Grid x:Name="PART_YearView"
                       Grid.Row="1"
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center"
-                      Visibility="Hidden"/>
+                      Visibility="Hidden">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                </Grid>
             </Grid>
             <Rectangle x:Name="PART_DisabledVisual"
                        Fill="#66000000"
@@ -449,13 +480,13 @@
                                     Padding="4"
                                     Margin="0,4,0,0">
                                 <Calendar x:Name="PART_Calendar"
-                                          Style="{Binding CalendarStyle, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}"
-                                          DisplayDate="{Binding DisplayDate, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}"
-                                          SelectedDate="{Binding SelectedDate, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}, Mode=TwoWay}"
-                                          DisplayDateStart="{Binding DisplayDateStart, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}"
-                                          DisplayDateEnd="{Binding DisplayDateEnd, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}"
-                                          FirstDayOfWeek="{Binding FirstDayOfWeek, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}"
-                                          IsTodayHighlighted="{Binding IsTodayHighlighted, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}"/>
+                                          Style="{Binding CalendarStyle, RelativeSource={RelativeSource TemplatedParent}}"
+                                          DisplayDate="{Binding DisplayDate, RelativeSource={RelativeSource TemplatedParent}}"
+                                          SelectedDate="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                          DisplayDateStart="{Binding DisplayDateStart, RelativeSource={RelativeSource TemplatedParent}}"
+                                          DisplayDateEnd="{Binding DisplayDateEnd, RelativeSource={RelativeSource TemplatedParent}}"
+                                          FirstDayOfWeek="{Binding FirstDayOfWeek, RelativeSource={RelativeSource TemplatedParent}}"
+                                          IsTodayHighlighted="{Binding IsTodayHighlighted, RelativeSource={RelativeSource TemplatedParent}}"/>
                             </Border>
                         </Popup>
                     </Grid>

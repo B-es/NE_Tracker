@@ -122,9 +122,35 @@ internal static class Program
             throw new Exception("calendar header is empty");
 
         var monthView = (Grid)item.Template.FindName("PART_MonthView", item);
-        if (monthView.Children.OfType<CalendarDayButton>().Count() < 28)
+        var days = monthView.Children.OfType<CalendarDayButton>().ToList();
+        if (days.Count < 28)
             throw new Exception("calendar days are not rendered");
 
+        calendar.UpdateLayout();
+        item.Measure(new Size(320, 320));
+        item.Arrange(new Rect(0, 0, 320, 320));
+        item.UpdateLayout();
+        monthView.UpdateLayout();
+
+        if (calendar.Style == null || item.Style == null)
+            throw new Exception("calendar theme is not applied");
+
+        if (monthView.RowDefinitions.Count != 7 || monthView.ColumnDefinitions.Count != 7)
+            throw new Exception("calendar month grid is not laid out");
+
+        var day = days.First(cell => cell.Visibility == Visibility.Visible && cell.IsEnabled);
+        if (day.Style == null)
+            throw new Exception("calendar day style is not applied");
+
+        if (day.ActualWidth < 24 || day.ActualHeight < 24)
+            throw new Exception($"calendar day is collapsed to {day.ActualWidth:0}x{day.ActualHeight:0}");
+
+        calendar.SelectedDate = new DateTime(2025, 12, 20);
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
+        if (picker.SelectedDate?.Day != 20)
+            throw new Exception("calendar selection does not reach the date picker");
+
+        picker.SelectedDate = null;
         picker.IsDropDownOpen = false;
     }
 
