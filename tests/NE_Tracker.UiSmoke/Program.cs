@@ -1,10 +1,12 @@
 using System;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Threading;
 using NeTracker;
 using NeTracker.Data;
 using NeTracker.Services;
+using NeTracker.Themes;
 
 internal static class Program
 {
@@ -46,6 +48,7 @@ internal static class Program
             owner.Show();
             var window = new AnalyticsWindow(repository, owner);
             window.Show();
+            CheckDateFilter(window);
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(800) };
             timer.Tick += (_, _) => { timer.Stop(); window.Close(); app.Shutdown(); };
             timer.Start();
@@ -56,6 +59,44 @@ internal static class Program
         {
             Console.Error.WriteLine(ex);
             Environment.ExitCode = 1;
+        }
+    }
+
+    private static void CheckDateFilter(Window window)
+    {
+        CheckHint(window, "StartDate", "С");
+        CheckHint(window, "EndDate", "ПО");
+        CheckDateText();
+    }
+
+    private static void CheckHint(Window window, string name, string expected)
+    {
+        var picker = (DatePicker)window.FindName(name);
+        picker.ApplyTemplate();
+        var hint = (TextBlock)picker.Template.FindName("DateHint", picker);
+
+        if (hint.Text != expected || hint.Visibility != Visibility.Visible)
+            throw new Exception($"{name} hint '{expected}' is not shown in an empty field");
+
+        if (!DateInput.GetDigitsOnly(picker))
+            throw new Exception($"{name} accepts arbitrary text");
+
+        picker.SelectedDate = new DateTime(2025, 12, 12);
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
+        if (hint.Visibility != Visibility.Collapsed)
+            throw new Exception($"{name} hint stays visible over a selected date");
+        picker.SelectedDate = null;
+    }
+
+    private static void CheckDateText()
+    {
+        if (DateInput.IsDateText("abc") || DateInput.IsDateText("12 мар"))
+            throw new Exception("date filter accepts letters");
+
+        foreach (var text in new[] { "12.12.2025", "12/12/2025", "12 12 2025", "12122025" })
+        {
+            if (!DateInput.IsDateText(text))
+                throw new Exception($"date filter rejects '{text}'");
         }
     }
 }
