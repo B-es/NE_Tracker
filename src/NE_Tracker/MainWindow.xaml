@@ -156,8 +156,13 @@
                                 Padding="13,9"
                                 Margin="0,0,8,8"/>
 
-                        <Button Content="Экспорт"
+                        <Button Content="Экспорт БД"
                                 Click="Export_Click"
+                                Padding="13,9"
+                                Margin="0,0,8,8"/>
+
+                        <Button Content="Экспорт CSV"
+                                Click="ExportCsv_Click"
                                 Padding="13,9"
                                 Margin="0,0,8,8"/>
                     </WrapPanel>

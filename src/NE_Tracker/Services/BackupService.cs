@@ -1,5 +1,8 @@
 using System;
+using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Text;
 using NeTracker.Data;
 
 namespace NeTracker.Services;
@@ -47,6 +50,117 @@ public sealed class BackupService
             throw;
         }
     }
+
+    public string ExportSessionsCsv(string destination)
+    {
+        var target = Path.GetFullPath(destination);
+        var directory = Path.GetDirectoryName(target);
+
+        if (!string.IsNullOrEmpty(directory))
+            Directory.CreateDirectory(directory);
+
+        var temp = target + ".tmp";
+
+        if (File.Exists(temp))
+            File.Delete(temp);
+
+        try
+        {
+            using (var writer = new StreamWriter(temp, false, new UTF8Encoding(true)))
+            {
+                writer.NewLine = "\r\n";
+                writer.WriteLine("ID сессии;Начало сессии;Конец сессии;Статус;Попытка;Начало попытки;Длительность, с;Этап;Доп. жизни;Причины");
+
+                using var connection = _database.Open(readOnly: true);
+                using var command = connection.CreateCommand();
+                command.CommandText = """
+                    SELECT s.id, s.started_at, s.ended_at, s.status,
+                           a.ordinal, a.started_at, a.duration_s, a.stage,
+                           a.extra_lives, a.cause_sequence
+                    FROM sessions s
+                    LEFT JOIN attempts a ON a.session_id = s.id
+                    ORDER BY s.started_at, s.id, a.ordinal;
+                    """;
+
+                using var reader = command.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    var cells = new[]
+                    {
+                        reader.GetInt64(0).ToString(CultureInfo.InvariantCulture),
+                        FormatTime(reader.GetString(1)),
+                        reader.IsDBNull(2) ? string.Empty : FormatTime(reader.GetString(2)),
+                        StatusText(reader.GetString(3)),
+                        reader.IsDBNull(4) ? string.Empty : reader.GetInt32(4).ToString(CultureInfo.InvariantCulture),
+                        reader.IsDBNull(5) ? string.Empty : FormatTime(reader.GetString(5)),
+                        reader.IsDBNull(6) ? string.Empty : reader.GetInt32(6).ToString(CultureInfo.InvariantCulture),
+                        reader.IsDBNull(7) ? string.Empty : StageText(reader.GetString(7)),
+                        reader.IsDBNull(8) ? string.Empty : reader.GetInt32(8).ToString(CultureInfo.InvariantCulture),
+                        reader.IsDBNull(9) ? string.Empty : CauseText(reader.GetString(9))
+                    };
+
+                    writer.WriteLine(string.Join(";", cells.Select(Escape)));
+                }
+            }
+
+            if (File.Exists(target))
+                File.Delete(target);
+
+            File.Move(temp, target);
+            return target;
+        }
+        catch
+        {
+            if (File.Exists(temp))
+                File.Delete(temp);
+
+            throw;
+        }
+    }
+
+    private static string FormatTime(string value)
+    {
+        try
+        {
+            return TimeUtil.FormatDateTime(TimeUtil.FromIso(value));
+        }
+        catch (FormatException)
+        {
+            return value;
+        }
+    }
+
+    private static string StatusText(string status) => status switch
+    {
+        "active" => "активна",
+        "completed" => "завершена",
+        "recovered" => "восстановлена",
+        _ => status
+    };
+
+    private static string StageText(string stage) => stage == "P" ? "Р" : stage;
+
+    private static string CauseText(string value)
+    {
+        if (string.IsNullOrEmpty(value))
+            return string.Empty;
+
+        var causes = value.Select(c => c switch
+        {
+            'M' => "М",
+            'O' => "О",
+            'N' => "Н",
+            _ => c.ToString()
+        });
+
+        return string.Join("/", causes);
+    }
+
+    private static string Escape(string value) =>
+        value.IndexOfAny(new[] { ';', '"', '\r', '\n' }) >= 0
+            ? "\"" + value.Replace("\"", "\"\"") + "\""
+            : value;
 
     private static void Verify(string path)
     {

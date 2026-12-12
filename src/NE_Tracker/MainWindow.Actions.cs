@@ -21,6 +21,20 @@ public partial class MainWindow
         catch (Exception ex) { ShowMessage($"Ошибка резервного копирования: {ex.Message}"); }
     }
 
+    private void ExportCsv_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Filter = "CSV (*.csv)|*.csv",
+            FileName = $"ne_tracker_sessions_{DateTime.Now:yyyyMMdd_HHmmss}.csv",
+            DefaultExt = ".csv",
+            AddExtension = true
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try { ShowMessage($"Сессии выгружены: {_backupService.ExportSessionsCsv(dialog.FileName)}"); }
+        catch (Exception ex) { ShowMessage($"Ошибка экспорта CSV: {ex.Message}"); }
+    }
+
     private void Listener_Click(object sender, RoutedEventArgs e)
     {
         _listenerEnabled = !_listenerEnabled;

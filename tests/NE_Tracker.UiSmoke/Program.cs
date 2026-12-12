@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -31,6 +32,7 @@ internal static class Program
             var session = repository.CreateSession(TimeUtil.NowLocal(), "ui");
             repository.SaveAttempt(session.Id, TimeUtil.NowLocal(), 42, Stage.S, 1, "mo");
             repository.FinishSession(session.Id, TimeUtil.NowLocal(), "done");
+            CheckCsvExport(database);
 
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             app.Resources.MergedDictionaries.Add(new ResourceDictionary
@@ -159,6 +161,44 @@ internal static class Program
 
         picker.SelectedDate = null;
         picker.IsDropDownOpen = false;
+    }
+
+    private static void CheckCsvExport(Database database)
+    {
+        var backup = new BackupService(database, new AppPaths());
+        var path = Path.Combine(
+            Path.GetTempPath(),
+            "ne_tracker_csv_" + Guid.NewGuid().ToString("N") + ".csv");
+
+        try
+        {
+            var written = backup.ExportSessionsCsv(path);
+            var bytes = File.ReadAllBytes(written);
+
+            if (bytes.Length < 3 || bytes[0] != 0xEF || bytes[1] != 0xBB || bytes[2] != 0xBF)
+                throw new Exception("csv export has no UTF-8 BOM");
+
+            var lines = File.ReadAllLines(written, Encoding.UTF8);
+
+            if (lines.Length < 2)
+                throw new Exception("csv export has no data rows");
+
+            if (!lines[0].StartsWith("ID сессии;", StringComparison.Ordinal))
+                throw new Exception("csv export has an unexpected header");
+
+            var row = lines[1].Split(';');
+
+            if (row.Length != 10)
+                throw new Exception($"csv export row has {row.Length} columns");
+
+            if (row[3] != "завершена" || row[7] != "S" || row[9] != "М/О")
+                throw new Exception($"csv export row is wrong: {lines[1]}");
+        }
+        finally
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
     }
 
     private static void CheckLineChartHover()
