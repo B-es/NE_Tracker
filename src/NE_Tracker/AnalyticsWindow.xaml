@@ -159,14 +159,14 @@
 
                 <DatePicker x:Name="StartDate"
                             Grid.Column="1"
-                            Width="135"
+                            Width="170"
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             themes:DateInput.Hint="С"/>
 
                 <DatePicker x:Name="EndDate"
                             Grid.Column="2"
-                            Width="135"
+                            Width="170"
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             themes:DateInput.Hint="ПО"/>

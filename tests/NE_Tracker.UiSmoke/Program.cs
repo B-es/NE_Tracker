@@ -1,7 +1,9 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
 using NeTracker;
 using NeTracker.Data;
@@ -66,6 +68,7 @@ internal static class Program
     {
         CheckHint(window, "StartDate", "С");
         CheckHint(window, "EndDate", "ПО");
+        CheckCalendar(window);
         CheckDateText();
     }
 
@@ -74,6 +77,11 @@ internal static class Program
         var picker = (DatePicker)window.FindName(name);
         picker.ApplyTemplate();
         var hint = (TextBlock)picker.Template.FindName("DateHint", picker);
+        var textBox = (DatePickerTextBox)picker.Template.FindName("PART_TextBox", picker);
+        textBox.ApplyTemplate();
+
+        if (textBox.Template.FindName("PART_Watermark", textBox) != null)
+            throw new Exception($"{name} still renders the default date watermark");
 
         if (hint.Text != expected || hint.Visibility != Visibility.Visible)
             throw new Exception($"{name} hint '{expected}' is not shown in an empty field");
@@ -86,6 +94,38 @@ internal static class Program
         if (hint.Visibility != Visibility.Collapsed)
             throw new Exception($"{name} hint stays visible over a selected date");
         picker.SelectedDate = null;
+    }
+
+    private static void CheckCalendar(Window window)
+    {
+        var picker = (DatePicker)window.FindName("StartDate");
+        picker.IsDropDownOpen = true;
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.Loaded);
+
+        var calendar = (Calendar)picker.Template.FindName("PART_Calendar", picker);
+        calendar.ApplyTemplate();
+        var item = (CalendarItem)calendar.Template.FindName("PART_CalendarItem", calendar);
+        item.ApplyTemplate();
+
+        foreach (var part in new[]
+                 {
+                     "PART_Root", "PART_HeaderButton", "PART_PreviousButton",
+                     "PART_NextButton", "PART_MonthView", "PART_YearView"
+                 })
+        {
+            if (item.Template.FindName(part, item) == null)
+                throw new Exception($"calendar part {part} is missing");
+        }
+
+        var header = (Button)item.Template.FindName("PART_HeaderButton", item);
+        if (string.IsNullOrWhiteSpace(header.Content as string))
+            throw new Exception("calendar header is empty");
+
+        var monthView = (Grid)item.Template.FindName("PART_MonthView", item);
+        if (monthView.Children.OfType<CalendarDayButton>().Count() < 28)
+            throw new Exception("calendar days are not rendered");
+
+        picker.IsDropDownOpen = false;
     }
 
     private static void CheckDateText()
