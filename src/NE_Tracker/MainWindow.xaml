@@ -98,11 +98,11 @@
                             </Border>
                         </DockPanel>
 
-                        <Grid Height="210"
-                              Margin="0,8,0,0">
+                        <Grid Height="170"
+                              Margin="0,6,0,0">
 
                             <controls:TimerRing x:Name="TimerRing"
-                                                Margin="30"
+                                                Margin="24"
                                                 Active="False"
                                                 Progress="0"/>
 
@@ -111,7 +111,7 @@
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        FontFamily="Consolas"
-                                       FontSize="41"
+                                       FontSize="36"
                                        FontWeight="SemiBold"/>
                         </Grid>
 

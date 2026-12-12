@@ -223,31 +223,31 @@
             <DataGrid x:Name="SessionsGrid"
                       SelectionChanged="Sessions_SelectionChanged">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="#"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="#"
                                         Binding="{Binding Id}"
                                         Width="45"/>
 
-                    <DataGridTextColumn Header="Начало"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Начало"
                                         Binding="{Binding Started}"
                                         Width="145"/>
 
-                    <DataGridTextColumn Header="Попыток"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Попыток"
                                         Binding="{Binding Attempts}"
                                         Width="75"/>
 
-                    <DataGridTextColumn Header="Лучший этап"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Лучший этап"
                                         Binding="{Binding BestStage}"
                                         Width="100"/>
 
-                    <DataGridTextColumn Header="Состояние до"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Состояние до"
                                         Binding="{Binding PreState}"
                                         Width="*"/>
 
-                    <DataGridTextColumn Header="Итог"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Итог"
                                         Binding="{Binding PostNote}"
                                         Width="*"/>
 
-                    <DataGridTextColumn Header="Статус"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Статус"
                                         Binding="{Binding Status}"
                                         Width="90"/>
                 </DataGrid.Columns>
@@ -285,23 +285,23 @@
 
             <DataGrid x:Name="AttemptsGrid">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="№"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="№"
                                         Binding="{Binding Ordinal}"
                                         Width="55"/>
 
-                    <DataGridTextColumn Header="Этап"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Этап"
                                         Binding="{Binding Stage}"
                                         Width="80"/>
 
-                    <DataGridTextColumn Header="Жизни"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Жизни"
                                         Binding="{Binding Lives}"
                                         Width="80"/>
 
-                    <DataGridTextColumn Header="Причины"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Причины"
                                         Binding="{Binding Causes}"
                                         Width="*"/>
 
-                    <DataGridTextColumn Header="Длительность"
+                    <DataGridTextColumn ElementStyle="{StaticResource GridCellText}" Header="Длительность"
                                         Binding="{Binding Duration}"
                                         Width="140"/>
                 </DataGrid.Columns>

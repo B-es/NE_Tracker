@@ -89,15 +89,6 @@
             </Style.Triggers>
         </Style>
 
-        <Style TargetType="{x:Type DatePicker}">
-            <Setter Property="Foreground" Value="#E8E6E3"/>
-            <Setter Property="Background" Value="#202126"/>
-            <Setter Property="BorderBrush" Value="#414249"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Height" Value="34"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Padding" Value="5,2"/>
-        </Style>
     </Window.Resources>
 
     <Grid Margin="22">

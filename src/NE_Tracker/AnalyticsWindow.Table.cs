@@ -41,9 +41,11 @@ public partial class AnalyticsWindow
             HorizontalGridLinesBrush = (Brush)FindResource("BorderBrush"),
             VerticalGridLinesBrush = Brushes.Transparent
         };
+        var textStyle = (Style)FindResource("GridCellText");
 
         grid.Columns.Add(new DataGridTextColumn
         {
+            ElementStyle = textStyle,
             Header = "Сессия",
             Binding = new Binding("Session"),
             Width = new DataGridLength(1, DataGridLengthUnitType.Star)
@@ -51,6 +53,7 @@ public partial class AnalyticsWindow
 
         grid.Columns.Add(new DataGridTextColumn
         {
+            ElementStyle = textStyle,
             Header = "Попыток",
             Binding = new Binding("Attempts"),
             Width = 80
@@ -58,6 +61,7 @@ public partial class AnalyticsWindow
 
         grid.Columns.Add(new DataGridTextColumn
         {
+            ElementStyle = textStyle,
             Header = "S/ST",
             Binding = new Binding("LateShare"),
             Width = 80
@@ -65,6 +69,7 @@ public partial class AnalyticsWindow
 
         grid.Columns.Add(new DataGridTextColumn
         {
+            ElementStyle = textStyle,
             Header = "Ср. жизни",
             Binding = new Binding("AverageLives"),
             Width = 90
@@ -72,6 +77,7 @@ public partial class AnalyticsWindow
 
         grid.Columns.Add(new DataGridTextColumn
         {
+            ElementStyle = textStyle,
             Header = "Ср. время",
             Binding = new Binding("AverageDuration"),
             Width = 100
