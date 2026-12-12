@@ -100,4 +100,73 @@
                 Value="{x:Null}"/>
     </Style>
 
+    <Style TargetType="{x:Type DatePickerTextBox}">
+        <Setter Property="Background"
+                Value="{DynamicResource PanelAltBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource TextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="Transparent"/>
+        <Setter Property="BorderThickness"
+                Value="0"/>
+        <Setter Property="Padding"
+                Value="6,3"/>
+        <Setter Property="CaretBrush"
+                Value="{DynamicResource AccentBrush}"/>
+    </Style>
+
+    <Style TargetType="{x:Type Calendar}">
+        <Setter Property="Background"
+                Value="{DynamicResource PanelBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource TextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness"
+                Value="1"/>
+        <Setter Property="Padding"
+                Value="4"/>
+    </Style>
+
+    <Style TargetType="{x:Type CalendarItem}">
+        <Setter Property="Background"
+                Value="{DynamicResource PanelBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource TextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness"
+                Value="0"/>
+    </Style>
+
+    <Style TargetType="{x:Type CalendarDayButton}">
+        <Setter Property="Background"
+                Value="Transparent"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource TextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="Transparent"/>
+        <Setter Property="BorderThickness"
+                Value="0"/>
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center"/>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
+        <Setter Property="Padding"
+                Value="4"/>
+    </Style>
+
+    <Style TargetType="{x:Type CalendarButton}">
+        <Setter Property="Background"
+                Value="Transparent"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource TextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="Transparent"/>
+        <Setter Property="HorizontalContentAlignment"
+                Value="Center"/>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
+    </Style>
+
 </ResourceDictionary>

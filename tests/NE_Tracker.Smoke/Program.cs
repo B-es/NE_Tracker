@@ -2,7 +2,9 @@ using System;
 using System.IO;
 using NeTracker;
 using NeTracker.Data;
+using NeTracker.Hotkeys;
 using NeTracker.Services;
+using System.Linq;
 
 internal static class Program
 {
@@ -21,6 +23,26 @@ internal static class Program
             var attempt = repository.SaveAttempt(session.Id, TimeUtil.NowLocal(), 42, Stage.S, 1, "mo");
             if (attempt.Ordinal != 1 || attempt.CauseSequence != "MO") throw new Exception("attempt mismatch");
             if (repository.AttemptCount(session.Id) != 1) throw new Exception("count mismatch");
+
+            var controller = new AttemptController(session, new AttemptService(repository));
+            controller.ToggleTimer();
+            System.Threading.Thread.Sleep(20);
+            controller.ToggleTimer();
+            controller.SelectStage(Stage.S);
+            controller.SelectLives(1);
+            controller.AddCause(Cause.M);
+            controller.ConfirmChain();
+            if (!controller.CanSave) throw new Exception("confirmed chain must be saveable");
+            controller.Backspace();
+            if (controller.CanSave) throw new Exception("editing must unconfirm the chain");
+            controller.AddCause(Cause.O);
+            controller.ConfirmChain();
+            var controlled = controller.Save() ?? throw new Exception("controller save failed");
+            if (controlled.Ordinal != 2 || controlled.CauseSequence != "O") throw new Exception("controller attempt mismatch");
+            if (repository.AttemptCount(session.Id) != 2) throw new Exception("controller count mismatch");
+            var idleHotkeys = HotkeyMap.BindingsFor(AttemptPhase.Idle, null, true);
+            if (!idleHotkeys.ContainsValue(HotkeyAction.DisableListener)) throw new Exception("decimal hotkey missing");
+
             repository.FinishSession(session.Id, TimeUtil.NowLocal(), "done");
             var summaries = repository.ListSessions();
             if (summaries.Count != 1 || summaries[0].BestStage != Stage.S) throw new Exception("summary mismatch");

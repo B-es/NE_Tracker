@@ -7,6 +7,14 @@ public partial class MainWindow
 {
     private void HandleHotkey(HotkeyAction action)
     {
+        if (action == HotkeyAction.DisableListener)
+        {
+            _listenerEnabled = false;
+            SetListenerButton();
+            ConfigureHotkeys();
+            ShowMessage("Глобальные клавиши выключены. Включить можно кнопкой «Клавиши». ");
+            return;
+        }
         if (_controller is null) return;
         try
         {

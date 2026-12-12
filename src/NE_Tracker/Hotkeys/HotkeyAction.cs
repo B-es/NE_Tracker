@@ -15,4 +15,5 @@ public enum HotkeyAction
     CauseN,
     Enter,
     Backspace,
+    DisableListener,
 }

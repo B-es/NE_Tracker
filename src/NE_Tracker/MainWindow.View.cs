@@ -1,6 +1,7 @@
 
 using System;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace NeTracker;
@@ -50,6 +51,7 @@ public partial class MainWindow
         };
 
         SetStep(_controller.Step);
+        UpdateSelectionHighlights();
         SaveButton.IsEnabled = _controller.CanSave;
     }
 
@@ -70,6 +72,35 @@ public partial class MainWindow
             step == RegistrationStep.Lives ? activeText : idleText;
         Step3Text.Foreground =
             step == RegistrationStep.Causes ? activeText : idleText;
+    }
+
+    private void UpdateSelectionHighlights()
+    {
+        var draft = _controller?.Draft;
+        SetSelected(StagePButton, draft?.Stage == Stage.P);
+        SetSelected(StageTButton, draft?.Stage == Stage.T);
+        SetSelected(StageSButton, draft?.Stage == Stage.S);
+        SetSelected(StageStButton, draft?.Stage == Stage.ST);
+        SetSelected(Lives0Button, draft?.ExtraLives == 0);
+        SetSelected(Lives1Button, draft?.ExtraLives == 1);
+        SetSelected(Lives2Button, draft?.ExtraLives == 2);
+        SetSelected(CauseMButton, draft?.CauseSequence.Contains("M") == true);
+        SetSelected(CauseOButton, draft?.CauseSequence.Contains("O") == true);
+        SetSelected(CauseNButton, draft?.CauseSequence.Contains("N") == true);
+    }
+
+    private void SetSelected(Button button, bool selected)
+    {
+        if (selected)
+        {
+            button.Background = (Brush)FindResource("AccentBrush");
+            button.BorderBrush = (Brush)FindResource("AccentHoverBrush");
+            button.Foreground = Brushes.White;
+            return;
+        }
+        button.ClearValue(Control.BackgroundProperty);
+        button.ClearValue(Control.BorderBrushProperty);
+        button.ClearValue(Control.ForegroundProperty);
     }
 
     private void UpdateTimer()

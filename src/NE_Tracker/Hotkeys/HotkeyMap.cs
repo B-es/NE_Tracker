@@ -7,11 +7,13 @@ public static class HotkeyMap
     public const int VkBack = 0x08;
     public const int VkReturn = 0x0D;
     public const int VkNumpad0 = 0x60;
+    public const int VkDecimal = 0x6E;
 
     public static Dictionary<int, HotkeyAction> BindingsFor(AttemptPhase phase, RegistrationStep? step, bool enabled)
     {
         var result = new Dictionary<int, HotkeyAction>();
         if (!enabled) return result;
+        result[VkDecimal] = HotkeyAction.DisableListener;
         if (phase is AttemptPhase.Idle or AttemptPhase.Running)
         {
             result[VkNumpad0] = HotkeyAction.Timer;

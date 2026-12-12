@@ -18,7 +18,8 @@ public sealed partial class BarChart : FrameworkElement
     private IReadOnlyList<BarItem> _items = Array.Empty<BarItem>();
 
     private const double LeftPadding = 12.0;
-    private const double RightPadding = 48.0;
+    private const double RightPadding = 52.0;
+    private const double LabelWidth = 64.0;
     private const double TopPadding = 30.0;
     private const double BottomPadding = 12.0;
     private const double BarHeight = 12.0;
@@ -85,9 +86,11 @@ public sealed partial class BarChart : FrameworkElement
 
         var availableWidth = Math.Max(
             0,
-            width - LeftPadding - RightPadding);
+            width - LeftPadding - RightPadding - LabelWidth);
 
-        var rowHeight = BarHeight + BarGap;
+        var rowHeight = Math.Max(
+            BarHeight + BarGap,
+            (height - TopPadding - BottomPadding) / validItems.Count);
 
         var y = TopPadding;
 
@@ -135,13 +138,13 @@ public sealed partial class BarChart : FrameworkElement
 
         dc.DrawText(
             label,
-            new Point(LeftPadding, y - 1));
+            new Point(LeftPadding, y + (BarHeight - label.Height) / 2));
 
-        var barY = y + 17;
+        var barX = LeftPadding + LabelWidth;
 
         var trackRect = new Rect(
-            LeftPadding,
-            barY,
+            barX,
+            y,
             availableWidth,
             BarHeight);
 
@@ -168,8 +171,8 @@ public sealed partial class BarChart : FrameworkElement
             var brush = item.Brush ?? AccentBrush;
 
             var barRect = new Rect(
-                LeftPadding,
-                barY,
+                barX,
+                y,
                 barWidth,
                 BarHeight);
 
@@ -190,8 +193,8 @@ public sealed partial class BarChart : FrameworkElement
         dc.DrawText(
             valueText,
             new Point(
-                LeftPadding + availableWidth + 9,
-                barY - 1));
+                barX + availableWidth + 9,
+                y + (BarHeight - valueText.Height) / 2));
     }
 
     private void DrawEmptyState(

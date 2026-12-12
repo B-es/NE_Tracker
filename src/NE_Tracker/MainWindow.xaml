@@ -6,9 +6,9 @@
         Title="NE_Tracker"
         Icon="Assets/NE_Tracker.ico"
         Width="520"
-        Height="580"
+        Height="520"
         MinWidth="470"
-        MinHeight="540"
+        MinHeight="480"
         Background="#111214"
         WindowStartupLocation="CenterScreen">
 
@@ -19,7 +19,7 @@
         </Grid.RowDefinitions>
 
         <!-- HEADER -->
-        <Grid Grid.Row="0" Margin="0,0,0,16">
+        <Grid Grid.Row="0" Margin="0,0,0,10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -116,7 +116,7 @@
                         </Grid>
 
                         <TextBlock x:Name="HintText"
-                                   Text="NumPad 0 — старт / стоп таймера"
+                                   Text="NumPad 0 / Enter — старт / стоп · NumPad . — выключить клавиши"
                                    HorizontalAlignment="Center"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource MutedBrush}"
@@ -190,7 +190,7 @@
                 <!-- REGISTRATION HEADER -->
                 <Border Style="{StaticResource Card}"
                         Grid.Row="0"
-                        Padding="18">
+                        Padding="14">
 
                     <StackPanel>
                         <DockPanel>
@@ -215,12 +215,12 @@
                         </DockPanel>
 
                         <UniformGrid Columns="3"
-                                     Margin="0,16,0,0">
+                                     Margin="0,10,0,0">
 
                             <Border x:Name="Step1"
                                     CornerRadius="8"
-                                    Padding="9,7"
-                                    Margin="0,0,5,0"
+                                    Padding="7,5"
+                                    Margin="0,0,4,0"
                                     Background="#2A1B1E">
                                 <TextBlock x:Name="Step1Text"
                                            Text="01  ЭТАП"
@@ -231,8 +231,8 @@
 
                             <Border x:Name="Step2"
                                     CornerRadius="8"
-                                    Padding="9,7"
-                                    Margin="5,0"
+                                    Padding="7,5"
+                                    Margin="4,0"
                                     Background="#20242A">
                                 <TextBlock x:Name="Step2Text"
                                            Text="02  ЖИЗНИ"
@@ -243,8 +243,8 @@
 
                             <Border x:Name="Step3"
                                     CornerRadius="8"
-                                    Padding="9,7"
-                                    Margin="5,0,0,0"
+                                    Padding="7,5"
+                                    Margin="4,0,0,0"
                                     Background="#20242A">
                                 <TextBlock x:Name="Step3Text"
                                            Text="03  ПРИЧИНЫ"
@@ -270,34 +270,38 @@
 
                         <UniformGrid x:Name="StagePanel"
                                      Columns="4"
-                                     Margin="0,0,0,16">
+                                     Margin="0,0,0,10">
 
-                            <Button Content="Р"
+                            <Button x:Name="StagePButton"
+                                    Content="Р"
                                     Tag="P"
                                     Click="Stage_Click"
-                                    Margin="0,0,6,0"
-                                    Padding="0,13"
-                                    FontSize="19"/>
+                                    Margin="0,0,5,0"
+                                    Padding="0,8"
+                                    FontSize="16"/>
 
-                            <Button Content="T"
+                            <Button x:Name="StageTButton"
+                                    Content="T"
                                     Tag="T"
                                     Click="Stage_Click"
-                                    Margin="0,0,6,0"
-                                    Padding="0,13"
-                                    FontSize="19"/>
+                                    Margin="0,0,5,0"
+                                    Padding="0,8"
+                                    FontSize="16"/>
 
-                            <Button Content="S"
+                            <Button x:Name="StageSButton"
+                                    Content="S"
                                     Tag="S"
                                     Click="Stage_Click"
-                                    Margin="0,0,6,0"
-                                    Padding="0,13"
-                                    FontSize="19"/>
+                                    Margin="0,0,5,0"
+                                    Padding="0,8"
+                                    FontSize="16"/>
 
-                            <Button Content="ST"
+                            <Button x:Name="StageStButton"
+                                    Content="ST"
                                     Tag="ST"
                                     Click="Stage_Click"
-                                    Padding="0,13"
-                                    FontSize="19"/>
+                                    Padding="0,8"
+                                    FontSize="16"/>
                         </UniformGrid>
 
                         <!-- EXTRA LIVES -->
@@ -307,27 +311,30 @@
 
                         <UniformGrid x:Name="LivesPanel"
                                      Columns="3"
-                                     Margin="0,0,0,16">
+                                     Margin="0,0,0,10">
 
-                            <Button Content="0"
+                            <Button x:Name="Lives0Button"
+                                    Content="0"
                                     Tag="0"
                                     Click="Lives_Click"
-                                    Margin="0,0,6,0"
-                                    Padding="0,13"
-                                    FontSize="19"/>
+                                    Margin="0,0,5,0"
+                                    Padding="0,8"
+                                    FontSize="16"/>
 
-                            <Button Content="1"
+                            <Button x:Name="Lives1Button"
+                                    Content="1"
                                     Tag="1"
                                     Click="Lives_Click"
-                                    Margin="0,0,6,0"
-                                    Padding="0,13"
-                                    FontSize="19"/>
+                                    Margin="0,0,5,0"
+                                    Padding="0,8"
+                                    FontSize="16"/>
 
-                            <Button Content="2"
+                            <Button x:Name="Lives2Button"
+                                    Content="2"
                                     Tag="2"
                                     Click="Lives_Click"
-                                    Padding="0,13"
-                                    FontSize="19"/>
+                                    Padding="0,8"
+                                    FontSize="16"/>
                         </UniformGrid>
 
                         <!-- CAUSES -->
@@ -336,39 +343,42 @@
                                    Margin="2,0,0,7"/>
 
                         <WrapPanel x:Name="CausesPanel"
-                                   Margin="0,0,0,12">
+                                   Margin="0,0,0,8">
 
-                            <Button Content="М"
+                            <Button x:Name="CauseMButton"
+                                    Content="М"
                                     Tag="M"
                                     Click="Cause_Click"
-                                    Padding="22,12"
-                                    Margin="0,0,7,7"
-                                    FontSize="19"/>
+                                    Padding="14,8"
+                                    Margin="0,0,5,5"
+                                    FontSize="16"/>
 
-                            <Button Content="О"
+                            <Button x:Name="CauseOButton"
+                                    Content="О"
                                     Tag="O"
                                     Click="Cause_Click"
-                                    Padding="22,12"
-                                    Margin="0,0,7,7"
-                                    FontSize="19"/>
+                                    Padding="14,8"
+                                    Margin="0,0,5,5"
+                                    FontSize="16"/>
 
-                            <Button Content="Н"
+                            <Button x:Name="CauseNButton"
+                                    Content="Н"
                                     Tag="N"
                                     Click="Cause_Click"
-                                    Padding="22,12"
-                                    Margin="0,0,7,7"
-                                    FontSize="19"/>
+                                    Padding="14,8"
+                                    Margin="0,0,5,5"
+                                    FontSize="16"/>
 
                             <Button Content="⌫"
                                     Click="Backspace_Click"
-                                    Padding="22,12"
-                                    Margin="0,0,7,7"
-                                    FontSize="19"/>
+                                    Padding="14,8"
+                                    Margin="0,0,5,5"
+                                    FontSize="16"/>
                         </WrapPanel>
 
                         <!-- CAUSE SEQUENCE -->
                         <Border Style="{StaticResource Card}"
-                                Padding="14">
+                                Padding="10">
 
                             <DockPanel>
                                 <TextBlock Text="ЦЕПОЧКА"
@@ -378,7 +388,7 @@
                                 <TextBlock x:Name="CauseText"
                                            Text="—"
                                            HorizontalAlignment="Center"
-                                           FontSize="27"
+                                           FontSize="24"
                                            FontWeight="SemiBold"
                                            Margin="20,0,0,0"/>
                             </DockPanel>
@@ -395,18 +405,18 @@
                 <!-- REGISTRATION ACTIONS -->
                 <StackPanel Grid.Row="2"
                             Orientation="Horizontal"
-                            Margin="0,14,0,0">
+                            Margin="0,10,0,0">
 
                     <Button x:Name="SaveButton"
                             Content="Сохранить попытку"
                             Style="{StaticResource AccentButton}"
                             Click="Save_Click"
-                            Padding="18,9"
+                            Padding="14,8"
                             Margin="0,0,8,0"/>
 
                     <Button Content="Отмена"
                             Click="CancelRegistration_Click"
-                            Padding="15,9"/>
+                            Padding="12,8"/>
                 </StackPanel>
             </Grid>
         </Grid>
