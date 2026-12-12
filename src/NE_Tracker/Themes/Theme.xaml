@@ -19,6 +19,9 @@
         <!-- Поля ввода и другие элементы управления -->
         <ResourceDictionary Source="Inputs.xaml"/>
 
+        <!-- Скроллбары -->
+        <ResourceDictionary Source="ScrollBar.xaml"/>
+
         <!-- Таблицы -->
         <ResourceDictionary Source="DataGrid.xaml"/>
 

@@ -58,7 +58,10 @@ public sealed partial class LineChart
         if (_points == null || _points.Count == 0)
             return;
 
+        _markers.Clear();
+
         DrawPlot(dc, width, height, dpi);
+        DrawHover(dc, width, height, dpi);
     }
 
     private static Brush CreateFrozenBrush(Color color)

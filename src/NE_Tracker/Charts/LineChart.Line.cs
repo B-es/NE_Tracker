@@ -107,6 +107,8 @@ public sealed partial class LineChart
                 point,
                 3.5,
                 3.5);
+
+            _markers.Add(new Marker(point, p));
         }
     }
 }

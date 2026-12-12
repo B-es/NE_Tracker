@@ -10,12 +10,17 @@ public sealed record LinePoint(
     double X,
     double Y,
     string Label,
-    Brush Brush);
+    Brush Brush,
+    string Hint = "");
 
 public sealed partial class LineChart : FrameworkElement
 {
     private IReadOnlyList<LinePoint> _points =
         Array.Empty<LinePoint>();
+
+    private readonly List<Marker> _markers = new();
+
+    private int _hovered = -1;
 
     public string Caption { get; set; } = "";
 
@@ -25,7 +30,10 @@ public sealed partial class LineChart : FrameworkElement
     {
         _points = points ?? Array.Empty<LinePoint>();
         Caption = caption ?? "";
+        _hovered = -1;
 
         InvalidateVisual();
     }
+
+    private readonly record struct Marker(Point Position, LinePoint Point);
 }

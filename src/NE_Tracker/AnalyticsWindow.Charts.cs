@@ -38,7 +38,8 @@ public partial class AnalyticsWindow
                 i + 1,
                 attempt.DurationS,
                 $"#{i + 1}",
-                StageBrush(attempt.Stage)));
+                StageBrush(attempt.Stage),
+                $"Этап {attempt.Stage.Label()}"));
         }
 
         line.SetData(

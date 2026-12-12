@@ -1,11 +1,16 @@
 using System;
+using System.Collections;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using NeTracker;
+using NeTracker.Charts;
 using NeTracker.Data;
 using NeTracker.Services;
 using NeTracker.Themes;
@@ -51,6 +56,8 @@ internal static class Program
             var window = new AnalyticsWindow(repository, owner);
             window.Show();
             CheckDateFilter(window);
+            CheckLineChartHover();
+            CheckScrollBar();
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(800) };
             timer.Tick += (_, _) => { timer.Stop(); window.Close(); app.Shutdown(); };
             timer.Start();
@@ -152,6 +159,108 @@ internal static class Program
 
         picker.SelectedDate = null;
         picker.IsDropDownOpen = false;
+    }
+
+    private static void CheckLineChartHover()
+    {
+        var chart = new LineChart { Width = 360, Height = 180 };
+        chart.SetData(
+            new[] { new LinePoint(1, 10, "#1", Brushes.OrangeRed, "Этап S") },
+            "Тест");
+        chart.Measure(new Size(360, 180));
+        chart.Arrange(new Rect(0, 0, 360, 180));
+        chart.UpdateLayout();
+
+        var plain = Capture(chart, 360, 180);
+
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var markers = (IList)typeof(LineChart)
+            .GetField("_markers", flags)!
+            .GetValue(chart)!;
+
+        if (markers.Count != 1)
+            throw new Exception("line chart does not track its markers");
+
+        typeof(LineChart)
+            .GetField("_hovered", flags)!
+            .SetValue(chart, 0);
+
+        chart.InvalidateVisual();
+        chart.UpdateLayout();
+
+        var hovered = Capture(chart, 360, 180);
+
+        if (Pixels(plain).SequenceEqual(Pixels(hovered)))
+            throw new Exception("hover tooltip is not drawn");
+    }
+
+    private static void CheckScrollBar()
+    {
+        var viewer = new ScrollViewer
+        {
+            Width = 220,
+            Height = 140,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            Content = new Border { Height = 800, Background = Brushes.Transparent }
+        };
+
+        var host = new Window
+        {
+            Width = 240,
+            Height = 160,
+            ShowInTaskbar = false,
+            Content = viewer
+        };
+
+        host.Show();
+        host.UpdateLayout();
+
+        var bar = FindChild<ScrollBar>(viewer);
+
+        if (bar == null)
+            throw new Exception("scroll bar is missing");
+
+        if (bar.ActualWidth < 4 || bar.ActualWidth > 10.5)
+            throw new Exception($"scroll bar width is {bar.ActualWidth:0.#}");
+
+        if (bar.Template == null)
+            throw new Exception("scroll bar template is not applied");
+
+        host.Close();
+    }
+
+    private static T FindChild<T>(DependencyObject parent)
+        where T : DependencyObject
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+
+            if (child is T match)
+                return match;
+
+            var nested = FindChild<T>(child);
+
+            if (nested != null)
+                return nested;
+        }
+
+        return null;
+    }
+
+    private static RenderTargetBitmap Capture(Visual visual, int width, int height)
+    {
+        var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(visual);
+        return bitmap;
+    }
+
+    private static byte[] Pixels(BitmapSource bitmap)
+    {
+        var stride = bitmap.PixelWidth * 4;
+        var data = new byte[stride * bitmap.PixelHeight];
+        bitmap.CopyPixels(data, stride, 0);
+        return data;
     }
 
     private static void CheckDateText()
