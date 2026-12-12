@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -16,14 +17,27 @@ public partial class HistoryWindow : Window
     private readonly BackupService _backups;
     private readonly List<SessionSummary> _items = new();
 
-    public HistoryWindow(Repository repository, SessionService sessions, BackupService backups, Window owner)
+    public HistoryWindow(
+        Repository repository,
+        SessionService sessions,
+        BackupService backups,
+        Window owner)
     {
         InitializeComponent();
+
         WindowTheme.Apply(this);
-        _repository = repository;
-        _sessions = sessions;
-        _backups = backups;
+
+        _repository = repository
+            ?? throw new ArgumentNullException(nameof(repository));
+
+        _sessions = sessions
+            ?? throw new ArgumentNullException(nameof(sessions));
+
+        _backups = backups
+            ?? throw new ArgumentNullException(nameof(backups));
+
         Owner = owner;
+
         LoadSessions();
     }
 
@@ -31,6 +45,7 @@ public partial class HistoryWindow : Window
     {
         _items.Clear();
         _items.AddRange(_sessions.ListSessions());
+
         SessionsGrid.ItemsSource = _items.ConvertAll(item => new SessionRow
         {
             Id = item.Session.Id,
@@ -40,21 +55,31 @@ public partial class HistoryWindow : Window
             PreState = item.Session.PreState,
             PostNote = item.Session.PostNote,
             Status = item.Session.Status.ToString(),
-            Summary = item,
+            Summary = item
         });
+
         AttemptsGrid.ItemsSource = null;
     }
 
-    private void Sessions_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void Sessions_SelectionChanged(
+        object sender,
+        SelectionChangedEventArgs e)
     {
-        if (SessionsGrid.SelectedItem is not SessionRow row) return;
-        AttemptsGrid.ItemsSource = _repository.AttemptsForSession(row.Id).ConvertAll(attempt => new AttemptRow
-        {
-            Ordinal = attempt.Ordinal,
-            Stage = attempt.Stage.Label(),
-            Lives = attempt.ExtraLives,
-            Causes = CauseSequence.ToDisplay(attempt.CauseSequence) is { Length: > 0 } text ? text : "—",
-            Duration = TimeUtil.FormatDuration(attempt.DurationS),
-        });
+        if (SessionsGrid.SelectedItem is not SessionRow row)
+            return;
+
+        AttemptsGrid.ItemsSource = _repository
+            .AttemptsForSession(row.Id)
+            .ConvertAll(attempt => new AttemptRow
+            {
+                Ordinal = attempt.Ordinal,
+                Stage = attempt.Stage.Label(),
+                Lives = attempt.ExtraLives,
+                Causes = CauseSequence.ToDisplay(attempt.CauseSequence)
+                    is { Length: > 0 } text
+                        ? text
+                        : "—",
+                Duration = TimeUtil.FormatDuration(attempt.DurationS)
+            });
     }
 }

@@ -1,3 +1,4 @@
+
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,17 +15,29 @@ public partial class AnalyticsWindow : Window
     public AnalyticsWindow(Repository repository, Window owner)
     {
         InitializeComponent();
+
         WindowTheme.Apply(this);
-        _repository = repository;
+
+        _repository = repository
+            ?? throw new ArgumentNullException(nameof(repository));
+
         Owner = owner;
+
         Refresh();
     }
 
-    private void Refresh_Click(object sender, RoutedEventArgs e) => Refresh();
+    private void Refresh_Click(object sender, RoutedEventArgs e)
+    {
+        Refresh();
+    }
 
     private void Refresh()
     {
-        var snapshot = AnalyticsData.Load(_repository, StartDate.SelectedDate, EndDate.SelectedDate);
+        var snapshot = AnalyticsData.Load(
+            _repository,
+            StartDate.SelectedDate,
+            EndDate.SelectedDate);
+
         RenderKpi(snapshot);
         RenderContent(snapshot);
     }

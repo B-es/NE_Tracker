@@ -26,6 +26,9 @@
     <EmbeddedResource Include="Data/Migrations/001_initial.sql" />
     <Resource Include="Assets/NE_Tracker.ico" />
     <Resource Include="Assets/NE_Tracker-256.png" />
+    <!-- Superseded by the consolidated BarChart implementation. -->
+    <Compile Remove="Charts/BarChart.Render.cs" />
+    <Compile Remove="Charts/BarChart.Bars.cs" />
   </ItemGroup>
 
 </Project>

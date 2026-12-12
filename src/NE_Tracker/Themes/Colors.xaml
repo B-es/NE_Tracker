@@ -1,20 +1,59 @@
+
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="BgBrush" Color="#15171A"/>
-    <SolidColorBrush x:Key="PanelBrush" Color="#1D2025"/>
-    <SolidColorBrush x:Key="PanelAltBrush" Color="#24282E"/>
-    <SolidColorBrush x:Key="BorderBrush" Color="#343941"/>
-    <SolidColorBrush x:Key="TextBrush" Color="#F0F2F5"/>
-    <SolidColorBrush x:Key="MutedBrush" Color="#A0A6AF"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#D8434B"/>
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="#E65A62"/>
-    <SolidColorBrush x:Key="SuccessBrush" Color="#6FBF8B"/>
-    <SolidColorBrush x:Key="WarningBrush" Color="#E0A458"/>
-    <SolidColorBrush x:Key="DisabledBrush" Color="#4A5058"/>
-    <LinearGradientBrush x:Key="AppBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#101216" Offset="0"/>
-        <GradientStop Color="#171A1F" Offset="0.55"/>
-        <GradientStop Color="#121418" Offset="1"/>
+
+    <!-- BACKGROUND -->
+    <SolidColorBrush x:Key="BgBrush"
+                     Color="#111214"/>
+
+    <LinearGradientBrush x:Key="AppBackgroundBrush"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="#101113" Offset="0"/>
+        <GradientStop Color="#17181C" Offset="0.55"/>
+        <GradientStop Color="#121316" Offset="1"/>
     </LinearGradientBrush>
-    <DropShadowEffect x:Key="CardShadow" BlurRadius="18" ShadowDepth="2" Opacity="0.28" Color="#000000"/>
+
+    <!-- PANELS -->
+    <SolidColorBrush x:Key="PanelBrush"
+                     Color="#1A1B1F"/>
+
+    <SolidColorBrush x:Key="PanelAltBrush"
+                     Color="#222329"/>
+
+    <!-- BORDERS -->
+    <SolidColorBrush x:Key="BorderBrush"
+                     Color="#34343B"/>
+
+    <!-- TEXT -->
+    <SolidColorBrush x:Key="TextBrush"
+                     Color="#EAE8E6"/>
+
+    <SolidColorBrush x:Key="MutedBrush"
+                     Color="#929098"/>
+
+    <!-- ACCENT -->
+    <SolidColorBrush x:Key="AccentBrush"
+                     Color="#D94B55"/>
+
+    <SolidColorBrush x:Key="AccentHoverBrush"
+                     Color="#EA626B"/>
+
+    <!-- STATUS -->
+    <SolidColorBrush x:Key="SuccessBrush"
+                     Color="#79B98C"/>
+
+    <SolidColorBrush x:Key="WarningBrush"
+                     Color="#DCA45F"/>
+
+    <SolidColorBrush x:Key="DisabledBrush"
+                     Color="#505057"/>
+
+    <!-- SHADOW -->
+    <DropShadowEffect x:Key="CardShadow"
+                      BlurRadius="18"
+                      ShadowDepth="2"
+                      Opacity="0.28"
+                      Color="#000000"/>
+
 </ResourceDictionary>

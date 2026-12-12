@@ -1,11 +1,26 @@
+
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
     <ResourceDictionary.MergedDictionaries>
+
+        <!-- Цветовая палитра приложения -->
         <ResourceDictionary Source="Colors.xaml"/>
+
+        <!-- Общие стили окон, текста и карточек -->
         <ResourceDictionary Source="Window.xaml"/>
+
+        <!-- Базовые кнопки -->
         <ResourceDictionary Source="Button.xaml"/>
+
+        <!-- Акцентные кнопки -->
         <ResourceDictionary Source="Button.Accent.xaml"/>
+
+        <!-- Поля ввода и другие элементы управления -->
         <ResourceDictionary Source="Inputs.xaml"/>
+
+        <!-- Таблицы -->
         <ResourceDictionary Source="DataGrid.xaml"/>
+
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>
