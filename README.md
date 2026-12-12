@@ -18,7 +18,10 @@
 
 ## Запуск
 
-Готовая сборка — один файл `dist\NE_Tracker-CSharp\NE_Tracker.exe` (все зависимости встроены через Costura.Fody).
+Готовые сборки:
+
+- `dist\release\NE_Tracker-v<версия>-win64.zip` — папка с exe и DLL, без упаковщика (рекомендуется, меньше ложных срабатываний антивирусов);
+- `dist\release\NE_Tracker-v<версия>-win64-single.zip` — один exe, все зависимости внутри (Costura.Fody).
 
 Нужен **.NET Framework 4.8** — он входит в актуальные Windows 10/11. Python, Streamlit и Node.js не нужны.
 
@@ -32,13 +35,13 @@
 .\scripts\build-wpf.ps1
 ```
 
-Релизный архив для GitHub Releases (exe + README + SHA-256):
+Релизные архивы для GitHub Releases (папка и один exe, README и SHA-256):
 
 ```powershell
 .\scripts\build-release.ps1
 ```
 
-Архив и хеш появляются в `dist\release`. Workflow `.github/workflows/release.yml` собирает такой архив по тегу `v*`.
+Архивы и хеши появляются в `dist\release`. Workflow `.github/workflows/release.yml` собирает их по тегу `v*`.
 
 Или вручную:
 
