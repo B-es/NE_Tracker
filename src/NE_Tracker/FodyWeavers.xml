@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Weavers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="FodyWeavers.xsd">
+  <!-- SQLitePCLRaw probes the provider assembly location, so assemblies are
+       extracted to a temp folder instead of being loaded from memory. -->
+  <Costura IncludeDebugSymbols="false" CreateTemporaryAssemblies="true" />
+</Weavers>

@@ -9,7 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>NE_Tracker</AssemblyName>
     <RootNamespace>NeTracker</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <ApplicationIcon>Assets\NE_Tracker.ico</ApplicationIcon>
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -20,10 +20,21 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" PrivateAssets="all" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14"
+                      GeneratePathProperty="true" PrivateAssets="all" />
+    <PackageReference Include="Fody" Version="6.9.3" PrivateAssets="all" />
+    <PackageReference Include="Costura.Fody" Version="6.2.0" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Data/Migrations/001_initial.sql" />
+    <!-- Costura extracts this native SQLite build next to the single exe at runtime. -->
+    <EmbeddedResource Include="$(PkgSQLitePCLRaw_lib_e_sqlite3)\runtimes\win-x64\native\e_sqlite3.dll"
+                      Condition="'$(PkgSQLitePCLRaw_lib_e_sqlite3)' != ''">
+      <LogicalName>costuraX64.e_sqlite3.dll</LogicalName>
+      <Visible>false</Visible>
+    </EmbeddedResource>
     <Resource Include="Assets/NE_Tracker.ico" />
     <Resource Include="Assets/NE_Tracker-256.png" />
     <!-- Superseded by the consolidated BarChart implementation. -->

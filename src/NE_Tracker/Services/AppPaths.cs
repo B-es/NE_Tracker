@@ -8,9 +8,12 @@ public sealed class AppPaths
     public AppPaths()
     {
         var overrideDir = Environment.GetEnvironmentVariable("NE_TRACKER_DATA_DIR");
-        DataDir = string.IsNullOrWhiteSpace(overrideDir)
-            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NE_Tracker")
-            : Path.GetFullPath(overrideDir);
+        var portable = File.Exists(Path.Combine(AppContext.BaseDirectory, "portable.txt"));
+        DataDir = !string.IsNullOrWhiteSpace(overrideDir)
+            ? Path.GetFullPath(overrideDir)
+            : portable
+                ? Path.Combine(AppContext.BaseDirectory, "data")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NE_Tracker");
         Directory.CreateDirectory(DataDir);
         LogsDir = Path.Combine(DataDir, "logs");
         BackupsDir = Path.Combine(DataDir, "backups");

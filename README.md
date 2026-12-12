@@ -12,20 +12,33 @@
 - локальная SQLite-база с WAL и транзакциями;
 - история сессий и попыток, удаление неактивных сессий;
 - автоматическая резервная копия после сессии и ручной экспорт;
+- экспорт всех сессий и попыток в CSV для Excel;
 - нативная аналитика на WPF: длительности, этапы, жизни, причины и сравнение сессий;
 - тёмная тема, иконки приложения и окон.
 
 ## Запуск
 
-Готовая сборка: `dist\NE_Tracker-CSharp\NE_Tracker.exe`.
+Готовая сборка — один файл `dist\NE_Tracker-CSharp\NE_Tracker.exe` (все зависимости встроены через Costura.Fody).
 
 Нужен **.NET Framework 4.8** — он входит в актуальные Windows 10/11. Python, Streamlit и Node.js не нужны.
 
+Данные хранятся в `%LOCALAPPDATA%\NE_Tracker`. Если рядом с `NE_Tracker.exe` лежит файл `portable.txt`, база и бэкапы пишутся в папку `data` рядом с программой.
+
 ## Сборка
+
+Обычная публикация:
 
 ```powershell
 .\scripts\build-wpf.ps1
 ```
+
+Релизный архив для GitHub Releases (exe + README + SHA-256):
+
+```powershell
+.\scripts\build-release.ps1
+```
+
+Архив и хеш появляются в `dist\release`. Workflow `.github/workflows/release.yml` собирает такой архив по тегу `v*`.
 
 Или вручную:
 
