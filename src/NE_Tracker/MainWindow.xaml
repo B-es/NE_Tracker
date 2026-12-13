@@ -116,7 +116,7 @@
                         </Grid>
 
                         <TextBlock x:Name="HintText"
-                                   Text="NumPad 0 / Enter — старт / стоп · NumPad . — выключить клавиши"
+                                   Text="NumPad 0 — старт / стоп · Enter — старт · NumPad . — выключить клавиши"
                                    HorizontalAlignment="Center"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource MutedBrush}"
@@ -167,10 +167,18 @@
                                 Margin="0,0,8,8"/>
                     </WrapPanel>
 
-                    <DockPanel>
+                    <DockPanel LastChildFill="False">
                         <TextBlock Text="Глобальные клавиши"
                                    Style="{StaticResource Eyebrow}"
-                                   VerticalAlignment="Center"/>
+                                   VerticalAlignment="Center"
+                                   DockPanel.Dock="Left"/>
+
+                        <Button Content="Настройка клавиш"
+                                Click="HotkeySettings_Click"
+                                DockPanel.Dock="Right"
+                                HorizontalAlignment="Right"
+                                Padding="11,6"
+                                Margin="0,0,8,0"/>
 
                         <Button x:Name="ListenerButton"
                                 Content="Клавиши выкл"
@@ -399,7 +407,8 @@
                             </DockPanel>
                         </Border>
 
-                        <TextBlock Text="NumPad 1–3 — причины · Backspace — удалить · Enter — подтвердить"
+                        <TextBlock x:Name="CauseHintText"
+                                   Text="NumPad 1–3 — причины · NumPad 0 — подтвердить · Backspace — удалить"
                                    Margin="2,9,2,4"
                                    Foreground="{DynamicResource MutedBrush}"
                                    FontSize="10"

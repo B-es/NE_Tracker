@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using Microsoft.Win32;
+using NeTracker.Hotkeys;
 
 namespace NeTracker;
 
@@ -15,7 +16,8 @@ public partial class MainWindow
             _sessionService.Start(null, dialog.Value);
             _listenerEnabled = true;
             RefreshSession(true);
-            ShowMessage("Сессия начата. NumPad 0 или Enter запускает таймер.");
+            ShowMessage($"Сессия начата. {HotkeySettings.KeyName(_hotkeySettings[HotkeyAction.Timer])} — старт / стоп, " +
+                        $"{HotkeySettings.KeyName(_hotkeySettings[HotkeyAction.TimerStart])} — только старт.");
         }
         catch (Exception ex) { ShowMessage($"Не удалось начать сессию: {ex.Message}"); }
     }

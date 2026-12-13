@@ -18,11 +18,16 @@ public partial class MainWindow
         if (_controller is null) return;
         try
         {
-            if (action != HotkeyAction.Timer)
+            if (action is not (HotkeyAction.Timer or HotkeyAction.TimerStart))
             {
                 HandleRegistrationHotkey(action);
                 return;
             }
+
+            // Enter only starts the stopwatch; stopping is left to the main timer key.
+            if (action == HotkeyAction.TimerStart && _controller.Phase != AttemptPhase.Idle)
+                return;
+
             _controller.ToggleTimer();
             if (_controller.Phase == AttemptPhase.Registering) ShowRegistration();
             else { ShowGame(); UpdateTimer(); }

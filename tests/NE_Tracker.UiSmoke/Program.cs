@@ -13,6 +13,7 @@ using System.Windows.Threading;
 using NeTracker;
 using NeTracker.Charts;
 using NeTracker.Data;
+using NeTracker.Hotkeys;
 using NeTracker.Services;
 using NeTracker.Themes;
 
@@ -26,6 +27,7 @@ internal static class Program
             SQLitePCL.Batteries_V2.Init();
             var root = Path.Combine(Path.GetTempPath(), "ne_tracker_ui_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(root);
+            Environment.SetEnvironmentVariable("NE_TRACKER_DATA_DIR", root);
             var database = new Database(Path.Combine(root, "test.db"));
             database.Initialize();
             var repository = new Repository(database);
@@ -40,8 +42,9 @@ internal static class Program
                 Source = new Uri("pack://application:,,,/NE_Tracker;component/Themes/Theme.xaml")
             });
 
+            var paths = new AppPaths();
             var main = new MainWindow(repository, new SessionService(repository),
-                new AttemptService(repository), new BackupService(database, new AppPaths()));
+                new AttemptService(repository), new BackupService(database, paths), paths);
             main.Show();
             main.Dispatcher.Invoke(() => { }, DispatcherPriority.Loaded);
             var newButton = (FrameworkElement)main.FindName("NewButton");
@@ -60,6 +63,7 @@ internal static class Program
             CheckDateFilter(window);
             CheckLineChartHover();
             CheckScrollBar();
+            CheckHotkeys();
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(800) };
             timer.Tick += (_, _) => { timer.Stop(); window.Close(); app.Shutdown(); };
             timer.Start();
@@ -71,6 +75,63 @@ internal static class Program
             Console.Error.WriteLine(ex);
             Environment.ExitCode = 1;
         }
+    }
+
+    private static void CheckHotkeys()
+    {
+        var idle = HotkeyMap.BindingsFor(AttemptPhase.Idle, null, true);
+
+        if (!idle.TryGetValue(HotkeySettings.VkNumpad0, out var timer) ||
+            timer != HotkeyAction.Timer)
+            throw new Exception("NumPad0 is not the timer key");
+
+        if (!idle.TryGetValue(HotkeySettings.VkReturn, out var start) ||
+            start != HotkeyAction.TimerStart)
+            throw new Exception("Enter does not start the timer");
+
+        var running = HotkeyMap.BindingsFor(AttemptPhase.Running, null, true);
+
+        if (running.ContainsKey(HotkeySettings.VkReturn))
+            throw new Exception("Enter still stops the timer");
+
+        var causes = HotkeyMap.BindingsFor(
+            AttemptPhase.Registering, RegistrationStep.Causes, true);
+
+        if (!causes.TryGetValue(HotkeySettings.VkNumpad0, out var confirm) ||
+            confirm != HotkeyAction.Confirm)
+            throw new Exception("NumPad0 does not confirm the cause chain");
+
+        if (causes.ContainsKey(HotkeySettings.VkReturn))
+            throw new Exception("Enter still confirms the cause chain");
+
+        var settings = HotkeySettings.Defaults();
+        settings.Set(HotkeyAction.Timer, 0x61);
+        var custom = HotkeyMap.BindingsFor(AttemptPhase.Idle, null, true, settings);
+
+        if (!custom.TryGetValue(0x61, out var customTimer) || customTimer != HotkeyAction.Timer)
+            throw new Exception("custom timer binding is ignored");
+
+        var path = Path.Combine(Path.GetTempPath(), "ne_tracker_hotkeys_" + Guid.NewGuid().ToString("N") + ".ini");
+
+        try
+        {
+            settings.Save(path);
+            var loaded = HotkeySettings.Load(path);
+
+            if (loaded[HotkeyAction.Timer] != 0x61)
+                throw new Exception("hotkey settings are not persisted");
+        }
+        finally
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+
+        var broken = HotkeySettings.Defaults();
+        broken.Set(HotkeyAction.Timer, HotkeySettings.VkReturn);
+
+        if (broken.Validate() is null)
+            throw new Exception("duplicate timer keys are not rejected");
     }
 
     private static void CheckDateFilter(Window window)

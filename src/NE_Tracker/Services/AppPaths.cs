@@ -24,10 +24,12 @@ public sealed class AppPaths
         DatabasePath = string.IsNullOrWhiteSpace(overrideDb)
             ? Path.Combine(DataDir, "ne_tracker.db")
             : Path.GetFullPath(overrideDb);
+        HotkeysPath = Path.Combine(DataDir, "hotkeys.ini");
     }
 
     public string DataDir { get; }
     public string LogsDir { get; }
     public string BackupsDir { get; }
     public string DatabasePath { get; }
+    public string HotkeysPath { get; }
 }

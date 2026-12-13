@@ -28,7 +28,8 @@ public partial class App : Application
             var window = new MainWindow(repository,
                 new SessionService(repository),
                 new AttemptService(repository),
-                new BackupService(Database, Paths));
+                new BackupService(Database, Paths),
+                Paths);
             MainWindow = window;
             window.Show();
         }

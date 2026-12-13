@@ -20,7 +20,7 @@ public partial class MainWindow
             case HotkeyAction.CauseO: SelectCause(Cause.O); break;
             case HotkeyAction.CauseN: SelectCause(Cause.N); break;
             case HotkeyAction.Backspace: _controller.Backspace(); ShowRegistration(); break;
-            case HotkeyAction.Enter: HandleEnter(); break;
+            case HotkeyAction.Confirm: HandleEnter(); break;
         }
     }
 }

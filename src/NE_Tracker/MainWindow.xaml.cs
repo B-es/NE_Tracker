@@ -14,13 +14,20 @@ public partial class MainWindow : Window
     private readonly SessionService _sessionService;
     private readonly AttemptService _attemptService;
     private readonly BackupService _backupService;
+    private readonly AppPaths _paths;
     private readonly HotkeyManager _hotkeys = new();
     private readonly DispatcherTimer _uiTimer;
+    private HotkeySettings _hotkeySettings;
     private Session? _session;
     private AttemptController? _controller;
     private bool _listenerEnabled;
 
-    public MainWindow(Repository repository, SessionService sessions, AttemptService attempts, BackupService backups)
+    public MainWindow(
+        Repository repository,
+        SessionService sessions,
+        AttemptService attempts,
+        BackupService backups,
+        AppPaths paths)
     {
         InitializeComponent();
         WindowTheme.Apply(this);
@@ -28,6 +35,8 @@ public partial class MainWindow : Window
         _sessionService = sessions;
         _attemptService = attempts;
         _backupService = backups;
+        _paths = paths;
+        _hotkeySettings = LoadHotkeySettings();
         _hotkeys.Triggered += HandleHotkey;
         _hotkeys.Error += message => ShowMessage(message);
         _uiTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
@@ -36,6 +45,7 @@ public partial class MainWindow : Window
         Loaded += OnLoaded;
         SourceInitialized += (_, _) => _hotkeys.Attach(this);
         Closing += OnClosing;
+        UpdateHotkeyHints();
         RefreshSession(false);
     }
 

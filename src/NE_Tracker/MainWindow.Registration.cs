@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using NeTracker.Hotkeys;
 
 namespace NeTracker;
 
@@ -47,6 +48,6 @@ public partial class MainWindow
         var added = _controller.AddCause(cause);
         ShowRegistration();
         if (!added && _controller.Draft is { ChainConfirmed: false } && _controller.Draft.CauseSequence.Length >= 3)
-            ShowMessage("В цепочке уже три причины. Нажмите Enter.");
+            ShowMessage($"В цепочке уже три причины. Нажмите {HotkeySettings.KeyName(_hotkeySettings[HotkeyAction.Confirm])}.");
     }
 }

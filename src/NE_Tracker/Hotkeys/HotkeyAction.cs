@@ -3,6 +3,7 @@ namespace NeTracker.Hotkeys;
 public enum HotkeyAction
 {
     Timer,
+    TimerStart,
     StageP,
     StageT,
     StageS,
@@ -13,7 +14,7 @@ public enum HotkeyAction
     CauseM,
     CauseO,
     CauseN,
-    Enter,
+    Confirm,
     Backspace,
     DisableListener,
 }
