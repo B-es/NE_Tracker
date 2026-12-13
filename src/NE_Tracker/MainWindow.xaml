@@ -180,12 +180,13 @@
                                    VerticalAlignment="Center"
                                    DockPanel.Dock="Left"/>
 
-                        <Button Content="Настройка клавиш"
+                        <Button x:Name="HotkeySettingsButton"
+                                Content="Настройка клавиш"
                                 Click="HotkeySettings_Click"
                                 DockPanel.Dock="Right"
                                 HorizontalAlignment="Right"
                                 Padding="11,6"
-                                Margin="0,0,8,0"/>
+                                Margin="8,0,8,0"/>
 
                         <Button x:Name="ListenerButton"
                                 Content="Клавиши выкл"

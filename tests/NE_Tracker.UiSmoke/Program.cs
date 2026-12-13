@@ -64,6 +64,17 @@ internal static partial class Program
             var ringBottom = ringY + timerRing.ActualHeight;
             Console.WriteLine($"layout: timer_bottom={ringBottom:0.0} button_top={buttonY:0.0}");
             if (buttonY < ringBottom) throw new Exception("action buttons overlap the timer");
+
+            var listenerButton = (FrameworkElement)main.FindName("ListenerButton");
+            var settingsButton = (FrameworkElement)main.FindName("HotkeySettingsButton");
+            var listenerRight = listenerButton
+                .TranslatePoint(new Point(listenerButton.ActualWidth, 0), main).X;
+            var settingsLeft = settingsButton
+                .TranslatePoint(new Point(0, 0), main).X;
+            var hotkeyGap = settingsLeft - listenerRight;
+            Console.WriteLine($"layout: hotkey_gap={hotkeyGap:0.0}");
+            if (hotkeyGap < 6)
+                throw new Exception("hotkey buttons are not separated");
             CheckEnglishWindows(repository, database);
             main.Close();
 
