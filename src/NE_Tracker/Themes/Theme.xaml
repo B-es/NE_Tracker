@@ -25,5 +25,8 @@
         <!-- Таблицы -->
         <ResourceDictionary Source="DataGrid.xaml"/>
 
+        <!-- Всплывающие подсказки -->
+        <ResourceDictionary Source="ToolTip.xaml"/>
+
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

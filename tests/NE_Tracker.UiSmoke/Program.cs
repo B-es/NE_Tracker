@@ -57,6 +57,7 @@ internal static partial class Program
             main.Show();
             main.Dispatcher.Invoke(() => { }, DispatcherPriority.Loaded);
             CheckLocalization(main);
+            CheckTooltipColors(main);
             var newButton = (FrameworkElement)main.FindName("NewButton");
             var timerRing = (FrameworkElement)main.FindName("TimerRing");
             var buttonY = newButton.TranslatePoint(new Point(0, 0), main).Y;
@@ -377,6 +378,30 @@ internal static partial class Program
 
         if (broken.Validate() is null)
             throw new Exception("duplicate timer keys are not rejected");
+    }
+
+    private static void CheckTooltipColors(Window window)
+    {
+        var tooltip = new ToolTip
+        {
+            Content = "probe",
+            PlacementTarget = window,
+            Placement = PlacementMode.Center
+        };
+
+        tooltip.IsOpen = true;
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+
+        var background = (tooltip.Background as SolidColorBrush)?.Color;
+        var foreground = (tooltip.Foreground as SolidColorBrush)?.Color;
+
+        tooltip.IsOpen = false;
+
+        if (background != Color.FromRgb(0x22, 0x23, 0x29))
+            throw new Exception($"tooltip background is {background}");
+
+        if (foreground != Color.FromRgb(0xEA, 0xE8, 0xE6))
+            throw new Exception($"tooltip foreground is {foreground}");
     }
 
     private static void CheckRawInputHotkeys()

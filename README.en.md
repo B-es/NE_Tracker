@@ -43,6 +43,8 @@ When a game runs elevated (for example from an elevated Steam), Windows does not
 
 Data is stored in `%LOCALAPPDATA%\NE_Tracker`. If an empty `portable.txt` sits next to `NE_Tracker.exe`, the database and backups go to the local `data` folder instead.
 
+Session numbers come from the SQLite `id`, so the counter keeps growing after the history is cleared (empty history, next session `#7`). To reset it, run `python scripts/reset-sessions.py`: the script backs up the database, removes sessions and attempts, and starts numbering at `#1`.
+
 ## Building
 
 Regular publish:

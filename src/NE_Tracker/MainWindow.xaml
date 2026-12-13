@@ -24,8 +24,8 @@
         <Border x:Name="ElevationBar"
                 Grid.Row="0"
                 Visibility="Collapsed"
-                Background="#1B1D21"
-                BorderBrush="#3A2A2D"
+                Background="{DynamicResource PanelAltBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="1"
                 CornerRadius="8"
                 Padding="10,8"
@@ -41,7 +41,7 @@
                         VerticalAlignment="Center"/>
                 <TextBlock Text="Нужно для игры, запущенной от администратора."
                            TextWrapping="Wrap"
-                           Foreground="{DynamicResource MutedBrush}"
+                           Foreground="{DynamicResource TextBrush}"
                            FontSize="11"
                            VerticalAlignment="Center"/>
             </DockPanel>
