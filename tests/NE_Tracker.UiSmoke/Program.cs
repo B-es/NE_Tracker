@@ -17,7 +17,7 @@ using NeTracker.Hotkeys;
 using NeTracker.Services;
 using NeTracker.Themes;
 
-internal static class Program
+internal static partial class Program
 {
     [STAThread]
     private static void Main()
@@ -42,11 +42,19 @@ internal static class Program
                 Source = new Uri("pack://application:,,,/NE_Tracker;component/Themes/Theme.xaml")
             });
 
+            if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("NE_TRACKER_SCREENSHOT_DIR")))
+            {
+                CaptureScreens(repository, database);
+                app.Shutdown();
+                return;
+            }
+
             var paths = new AppPaths();
             var main = new MainWindow(repository, new SessionService(repository),
                 new AttemptService(repository), new BackupService(database, paths), paths);
             main.Show();
             main.Dispatcher.Invoke(() => { }, DispatcherPriority.Loaded);
+            CheckLocalization(main);
             var newButton = (FrameworkElement)main.FindName("NewButton");
             var timerRing = (FrameworkElement)main.FindName("TimerRing");
             var buttonY = newButton.TranslatePoint(new Point(0, 0), main).Y;
@@ -75,6 +83,26 @@ internal static class Program
             Console.Error.WriteLine(ex);
             Environment.ExitCode = 1;
         }
+    }
+
+    private static void CheckLocalization(Window window)
+    {
+        var sessionText = (TextBlock)window.FindName("SessionText")!;
+
+        if (sessionText.Text != "Нет активной сессии")
+            throw new Exception("default UI language is not Russian");
+
+        Loc.SetLanguage(UiLanguage.En);
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
+
+        if (sessionText.Text != "No active session")
+            throw new Exception("English UI language is not applied");
+
+        Loc.SetLanguage(UiLanguage.Ru);
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
+
+        if (sessionText.Text != "Нет активной сессии")
+            throw new Exception("Russian UI language is not restored");
     }
 
     private static void CheckHotkeys()

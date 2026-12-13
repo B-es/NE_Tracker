@@ -43,16 +43,31 @@ public partial class MainWindow
         var settings = _hotkeySettings;
 
         HintText.Text =
-            $"{HotkeySettings.KeyName(settings[HotkeyAction.Timer])} — старт / стоп · " +
-            $"{HotkeySettings.KeyName(settings[HotkeyAction.TimerStart])} — старт · " +
-            $"{HotkeySettings.KeyName(settings[HotkeyAction.DisableListener])} — выключить клавиши";
+            $"{HotkeySettings.KeyName(settings[HotkeyAction.Timer])} — {Loc.Tr("старт / стоп")} · " +
+            $"{HotkeySettings.KeyName(settings[HotkeyAction.TimerStart])} — {Loc.Tr("старт")} · " +
+            $"{HotkeySettings.KeyName(settings[HotkeyAction.DisableListener])} — {Loc.Tr("выключить клавиши")}";
 
         CauseHintText.Text =
             $"{HotkeySettings.KeyName(settings[HotkeyAction.CauseM])} / " +
             $"{HotkeySettings.KeyName(settings[HotkeyAction.CauseO])} / " +
-            $"{HotkeySettings.KeyName(settings[HotkeyAction.CauseN])} — причины · " +
-            $"{HotkeySettings.KeyName(settings[HotkeyAction.Confirm])} — подтвердить · " +
-            $"{HotkeySettings.KeyName(settings[HotkeyAction.Backspace])} — удалить";
+            $"{HotkeySettings.KeyName(settings[HotkeyAction.CauseN])} — {Loc.Tr("причины")} · " +
+            $"{HotkeySettings.KeyName(settings[HotkeyAction.Confirm])} — {Loc.Tr("подтвердить")} · " +
+            $"{HotkeySettings.KeyName(settings[HotkeyAction.Backspace])} — {Loc.Tr("удалить")}";
+    }
+
+    private void UpdateLanguageButton() =>
+        LanguageButton.Content = Loc.Current == UiLanguage.En ? "RU" : "EN";
+
+    private void Language_Click(object sender, RoutedEventArgs e)
+    {
+        Loc.Toggle();
+    }
+
+    private void OnLanguageChanged()
+    {
+        UpdateLanguageButton();
+        UpdateHotkeyHints();
+        Loc.Apply(this);
     }
 
     private void HotkeySettings_Click(object sender, RoutedEventArgs e)

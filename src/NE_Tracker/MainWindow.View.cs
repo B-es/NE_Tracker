@@ -10,13 +10,13 @@ public partial class MainWindow
 {
     private void SetListenerButton()
     {
-        ListenerButton.Content = _listenerEnabled
+        ListenerButton.Content = Loc.Tr(_listenerEnabled
             ? "Клавиши вкл"
-            : "Клавиши выкл";
+            : "Клавиши выкл");
     }
 
     private void ShowMessage(string message) =>
-        MessageText.Text = message;
+        MessageText.Text = Loc.Tr(message);
 
     private void ShowGame()
     {

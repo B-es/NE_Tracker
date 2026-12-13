@@ -61,7 +61,7 @@ public partial class HotkeySettingsWindow : Window
     {
         RowsPanel.Children.Add(new TextBlock
         {
-            Text = title.ToUpperInvariant(),
+            Text = Loc.Tr(title).ToUpperInvariant(),
             Foreground = (Brush)FindResource("MutedBrush"),
             FontSize = 10,
             FontWeight = FontWeights.SemiBold,
@@ -77,14 +77,14 @@ public partial class HotkeySettingsWindow : Window
 
         var label = new TextBlock
         {
-            Text = HotkeySettings.ActionName(action),
+            Text = Loc.Tr(HotkeySettings.ActionName(action)),
             VerticalAlignment = VerticalAlignment.Center,
             FontSize = 12
         };
 
         var button = new Button
         {
-            Content = HotkeySettings.KeyName(_working[action]),
+            Content = Loc.Tr(HotkeySettings.KeyName(_working[action])),
             Width = 170,
             Padding = new Thickness(10, 6, 10, 6),
             HorizontalAlignment = HorizontalAlignment.Right
@@ -108,7 +108,7 @@ public partial class HotkeySettingsWindow : Window
         foreach (var pair in _buttons)
             pair.Value.IsEnabled = pair.Key == action;
 
-        button.Content = "Нажмите клавишу…";
+        button.Content = Loc.Tr("Нажмите клавишу…");
         button.Focus();
     }
 
@@ -149,7 +149,7 @@ public partial class HotkeySettingsWindow : Window
     private void RefreshButtons()
     {
         foreach (var pair in _buttons)
-            pair.Value.Content = HotkeySettings.KeyName(_working[pair.Key]);
+            pair.Value.Content = Loc.Tr(HotkeySettings.KeyName(_working[pair.Key]));
     }
 
     private void Reset_Click(object sender, RoutedEventArgs e)

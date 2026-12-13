@@ -37,6 +37,9 @@ public partial class MainWindow : Window
         _backupService = backups;
         _paths = paths;
         _hotkeySettings = LoadHotkeySettings();
+        Loc.LanguageChanged += OnLanguageChanged;
+        Closed += (_, _) => Loc.LanguageChanged -= OnLanguageChanged;
+        UpdateLanguageButton();
         _hotkeys.Triggered += HandleHotkey;
         _hotkeys.Error += message => ShowMessage(message);
         _uiTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };

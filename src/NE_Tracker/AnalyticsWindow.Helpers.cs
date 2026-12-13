@@ -25,7 +25,7 @@ public partial class AnalyticsWindow
                 new BarItem("О", CountCause(snapshot, 'O'), accent),
                 new BarItem("Н", CountCause(snapshot, 'N'), accent)
             },
-            "Причины потери жизней");
+            Loc.Tr("Причины потери жизней"));
 
         ContentPanel.Children.Add(chart);
     }

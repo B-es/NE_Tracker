@@ -22,6 +22,11 @@ public partial class App : Application
             ShutdownMode = ShutdownMode.OnMainWindowClose;
             SQLitePCL.Batteries_V2.Init();
             Paths = new AppPaths();
+            Loc.Initialize(Paths.DataDir);
+            EventManager.RegisterClassHandler(
+                typeof(Window),
+                FrameworkElement.LoadedEvent,
+                new RoutedEventHandler((sender, _) => Loc.Apply((Window)sender)));
             Database = new Database(Paths.DatabasePath);
             Database.Initialize();
             var repository = new Repository(Database);
