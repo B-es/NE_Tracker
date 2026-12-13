@@ -39,7 +39,7 @@ public partial class MainWindow : Window
         _hotkeySettings = LoadHotkeySettings();
         Loc.LanguageChanged += OnLanguageChanged;
         Closed += (_, _) => Loc.LanguageChanged -= OnLanguageChanged;
-        UpdateLanguageButtons();
+        UpdateLanguageButton();
         _hotkeys.Triggered += HandleHotkey;
         _hotkeys.Error += message => ShowMessage(message);
         _uiTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };

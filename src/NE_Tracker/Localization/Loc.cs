@@ -50,6 +50,8 @@ public static class Loc
         Add("С", "FROM");
         Add("ПО", "TO");
         Add("Показать календарь", "Show calendar");
+        Add("Переключить на английский", "Switch to English");
+        Add("Переключить на русский", "Switch to Russian");
         Add("Р", "P");
         Add("М", "M");
         Add("О", "O");

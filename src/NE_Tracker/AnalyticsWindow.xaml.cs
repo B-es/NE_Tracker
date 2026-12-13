@@ -23,6 +23,16 @@ public partial class AnalyticsWindow : Window
 
         Owner = owner;
 
+        Loc.LanguageChanged += OnLanguageChanged;
+        Closed += (_, _) => Loc.LanguageChanged -= OnLanguageChanged;
+
+        Refresh();
+    }
+
+    private void OnLanguageChanged()
+    {
+        // Chart labels are painted, not hosted in TextBlocks, so a language
+        // switch has to rebuild them instead of retranslating in place.
         Refresh();
     }
 

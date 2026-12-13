@@ -55,31 +55,35 @@ public partial class MainWindow
             $"{HotkeySettings.KeyName(settings[HotkeyAction.Backspace])} — {Loc.Tr("удалить")}";
     }
 
-    private void UpdateLanguageButtons()
-    {
-        var accent = (Style)FindResource("AccentButton");
+    private DateTime _lastLanguageToggle = DateTime.MinValue;
 
-        LanguageRuButton.Style = Loc.Current == UiLanguage.Ru ? accent : null;
-        LanguageEnButton.Style = Loc.Current == UiLanguage.En ? accent : null;
+    private void UpdateLanguageButton()
+    {
+        var englishActive = Loc.Current == UiLanguage.En;
+
+        // The single button always names the language it switches to.
+        LanguageButton.Content = englishActive ? "RU" : "EN";
+        LanguageButton.ToolTip = Loc.Tr(
+            englishActive ? "Переключить на русский" : "Переключить на английский");
     }
 
-    private void LanguageRu_Click(object sender, RoutedEventArgs e) =>
-        ApplyLanguage(UiLanguage.Ru);
-
-    private void LanguageEn_Click(object sender, RoutedEventArgs e) =>
-        ApplyLanguage(UiLanguage.En);
-
-    private void ApplyLanguage(UiLanguage language)
+    private void Language_Click(object sender, RoutedEventArgs e)
     {
-        if (Loc.Current != language)
-            Loc.SetLanguage(language);
+        var now = DateTime.UtcNow;
 
-        UpdateLanguageButtons();
+        // A single physical click can arrive twice through the button's input
+        // pipeline; ignore the duplicate so the language really flips once.
+        if ((now - _lastLanguageToggle).TotalMilliseconds < 500)
+            return;
+
+        _lastLanguageToggle = now;
+        Loc.Toggle();
+        UpdateLanguageButton();
     }
 
     private void OnLanguageChanged()
     {
-        UpdateLanguageButtons();
+        UpdateLanguageButton();
         UpdateHotkeyHints();
         UpdateSessionText();
 

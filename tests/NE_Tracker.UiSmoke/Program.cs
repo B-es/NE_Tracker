@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -71,6 +72,7 @@ internal static partial class Program
             var window = new AnalyticsWindow(repository, owner);
             window.Show();
             CheckDateFilter(window);
+            CheckAnalyticsLetters(window);
             CheckLineChartHover();
             CheckScrollBar();
             CheckHotkeys();
@@ -90,14 +92,17 @@ internal static partial class Program
     private static void CheckLocalization(Window window)
     {
         var sessionText = (TextBlock)window.FindName("SessionText")!;
-        var ruButton = (Button)window.FindName("LanguageRuButton")!;
-        var enButton = (Button)window.FindName("LanguageEnButton")!;
+        var languageButton = (Button)window.FindName("LanguageButton")!;
         var newButton = (Button)window.FindName("NewButton")!;
 
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("default UI language is not Russian");
 
-        enButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        // The single toggle names the language it switches to.
+        if (!Equals(languageButton.Content, "EN"))
+            throw new Exception("language toggle does not offer English");
+
+        languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
 
         if (sessionText.Text != "No active session")
@@ -106,17 +111,80 @@ internal static partial class Program
         if (!Equals(newButton.Content, "New session"))
             throw new Exception("button content is not translated");
 
-        if (enButton.Style is null)
-            throw new Exception("EN button is not highlighted");
+        if (!Equals(languageButton.Content, "RU"))
+            throw new Exception("language toggle does not offer Russian after switching");
 
-        ruButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (!Equals(languageButton.ToolTip, "Switch to Russian"))
+            throw new Exception("language toggle tooltip is not translated");
+
+        // The toggle ignores a second click within half a second to swallow
+        // duplicate events from one physical press, so the test waits it out.
+        System.Threading.Thread.Sleep(600);
+        languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
 
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("Russian UI language is not restored");
 
-        if (ruButton.Style is null)
-            throw new Exception("RU button is not highlighted");
+        if (!Equals(languageButton.Content, "EN"))
+            throw new Exception("language toggle does not offer English after switching back");
+    }
+
+    private static void CheckAnalyticsLetters(Window window)
+    {
+        Loc.SetLanguage(UiLanguage.En);
+        Pump(window);
+
+        AssertChartLetters(window, "Stages", "P", "T", "S", "ST");
+        AssertChartLetters(window, "Causes of lost lives", "M", "O", "N");
+
+        // Chart labels are painted, so a live language switch has to rebuild them.
+        Loc.SetLanguage(UiLanguage.Ru);
+        Pump(window);
+
+        AssertChartLetters(window, "Этапы", "Р", "T", "S", "ST");
+        AssertChartLetters(window, "Причины потери жизней", "М", "О", "Н");
+
+        Loc.SetLanguage(UiLanguage.En);
+        Pump(window);
+
+        AssertChartLetters(window, "Stages", "P", "T", "S", "ST");
+
+        Loc.SetLanguage(UiLanguage.Ru);
+        Pump(window);
+    }
+
+    private static void AssertChartLetters(
+        Window window,
+        string caption,
+        params string[] expected)
+    {
+        var chart = FindCharts(window).FirstOrDefault(c => c.Caption == caption);
+
+        if (chart is null)
+            throw new Exception($"analytics chart '{caption}' is missing");
+
+        var actual = chart.Items.Select(item => item.Label).ToArray();
+
+        if (!actual.SequenceEqual(expected))
+            throw new Exception(
+                $"analytics chart '{caption}' shows {string.Join("/", actual)}");
+    }
+
+    private static List<BarChart> FindCharts(DependencyObject node)
+    {
+        var charts = new List<BarChart>();
+
+        if (node is BarChart chart)
+            charts.Add(chart);
+
+        if (node is not Visual visual)
+            return charts;
+
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(visual); i++)
+            charts.AddRange(FindCharts(VisualTreeHelper.GetChild(visual, i)));
+
+        return charts;
     }
 
     private static void CheckHotkeys()

@@ -39,6 +39,8 @@ public sealed partial class BarChart : FrameworkElement
 
     public string Caption { get; set; } = "";
 
+    public IReadOnlyList<BarItem> Items => _items;
+
     public void SetData(
         IReadOnlyList<BarItem> items,
         string caption = "")
