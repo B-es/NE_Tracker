@@ -29,5 +29,33 @@ public partial class HistoryWindow
         catch (Exception ex) { MessageBox.Show(ex.Message, "NE_Tracker", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
+    private void ExportCsv_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Filter = "CSV (*.csv)|*.csv",
+            FileName = $"ne_tracker_sessions_{DateTime.Now:yyyyMMdd_HHmmss}.csv",
+            DefaultExt = ".csv",
+            AddExtension = true
+        };
+
+        if (dialog.ShowDialog(this) != true)
+            return;
+
+        try
+        {
+            var path = _backups.ExportSessionsCsv(dialog.FileName);
+            MessageBox.Show(Loc.Format("Сессии выгружены: {0}", path), "NE_Tracker");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                Loc.Format("Ошибка экспорта CSV: {0}", ex.Message),
+                "NE_Tracker",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+    }
+
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 }

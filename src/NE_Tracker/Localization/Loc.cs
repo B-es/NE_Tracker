@@ -164,6 +164,8 @@ public static class Loc
         Add("Не удалось начать сессию: {0}", "Could not start a session: {0}");
         Add("Не удалось завершить сессию: {0}", "Could not finish the session: {0}");
         Add("Ошибка экспорта CSV: {0}", "CSV export failed: {0}");
+        Add("Сессии выгружены: {0}", "Sessions exported: {0}");
+        Add("Активную сессию нельзя удалить.", "An active session cannot be deleted.");
     }
 
     public static UiLanguage Current { get; private set; } = UiLanguage.Ru;
