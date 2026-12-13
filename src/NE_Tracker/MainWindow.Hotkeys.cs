@@ -59,12 +59,14 @@ public partial class MainWindow
 
     private void UpdateLanguageButton()
     {
-        var englishActive = Loc.Current == UiLanguage.En;
-
-        // The button names the language that is active right now.
-        LanguageButton.Content = englishActive ? "EN" : "RU";
-        LanguageButton.ToolTip = Loc.Tr(
-            englishActive ? "Переключить на русский" : "Переключить на английский");
+        // The caption and tooltip are bound to LanguageToggle; refreshing the
+        // target keeps them correct even if a change notification is missed.
+        LanguageButton
+            .GetBindingExpression(System.Windows.Controls.ContentControl.ContentProperty)?
+            .UpdateTarget();
+        LanguageButton
+            .GetBindingExpression(System.Windows.FrameworkElement.ToolTipProperty)?
+            .UpdateTarget();
     }
 
     private void Language_Click(object sender, RoutedEventArgs e)

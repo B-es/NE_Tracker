@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Controls.Primitives;
 using System.Windows.Markup;
 using System.Windows.Media;
@@ -291,6 +292,7 @@ public static class Loc
             _refreshCalendars = false;
         }
 
+        LanguageToggle.Instance.Refresh();
         LanguageChanged?.Invoke();
     }
 
@@ -318,10 +320,8 @@ public static class Loc
             window.Language = XmlLanguage.GetLanguage(
                 Current == UiLanguage.En ? "en-GB" : "ru-RU");
 
-            // The toggle names the language that is active right now; keep it in
-            // sync even when the label is updated by a late tree walk.
-            if (window.FindName("LanguageButton") is Button languageButton)
-                languageButton.Content = Current == UiLanguage.En ? "EN" : "RU";
+            // The toggle names the language that is active right now; it is bound
+            // to LanguageToggle, so no manual assignment is needed here.
 
             ApplyNode(window);
         }
@@ -355,7 +355,9 @@ public static class Loc
             case HeaderedContentControl headered when headered.Header is string header:
                 headered.Header = Tr(header);
                 break;
-            case ContentControl content when content.Content is string text:
+            case ContentControl content
+                when content.Content is string text &&
+                     !BindingOperations.IsDataBound(content, ContentControl.ContentProperty):
                 content.Content = Tr(text);
                 break;
             case TextBlock block when !string.IsNullOrEmpty(block.Text):
@@ -380,7 +382,9 @@ public static class Loc
                 break;
         }
 
-        if (node is FrameworkElement element && element.ToolTip is string tooltip)
+        if (node is FrameworkElement element &&
+            element.ToolTip is string tooltip &&
+            !BindingOperations.IsDataBound(element, FrameworkElement.ToolTipProperty))
             element.ToolTip = Tr(tooltip);
 
         for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)

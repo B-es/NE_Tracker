@@ -114,6 +114,9 @@ internal static partial class Program
         if (!Equals(languageButton.Content, "RU"))
             throw new Exception("language toggle does not show the active language");
 
+        if (RenderedText(languageButton) != "RU")
+            throw new Exception("language toggle caption is not rendered");
+
         languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
 
@@ -125,6 +128,9 @@ internal static partial class Program
 
         if (!Equals(languageButton.Content, "EN"))
             throw new Exception("language toggle does not follow the English switch");
+
+        if (RenderedText(languageButton) != "EN")
+            throw new Exception("language toggle caption is not repainted after switching to English");
 
         if (!Equals(languageButton.ToolTip, "Switch to Russian"))
             throw new Exception("language toggle tooltip is not translated");
@@ -140,6 +146,16 @@ internal static partial class Program
 
         if (!Equals(languageButton.Content, "RU"))
             throw new Exception("language toggle does not follow the Russian switch");
+
+        if (RenderedText(languageButton) != "RU")
+            throw new Exception("language toggle caption is not repainted after switching back");
+    }
+
+    private static string RenderedText(Button button)
+    {
+        var texts = new List<string>();
+        CollectText(button, texts);
+        return texts.FirstOrDefault() ?? string.Empty;
     }
 
     private static void CheckCalendarLanguage(Window window)
