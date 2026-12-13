@@ -3,7 +3,9 @@ namespace NeTracker;
 public static class StageInfo
 {
     public static string Label(this Stage stage) =>
-        stage == Stage.P && Loc.Current == UiLanguage.Ru ? "Р" : stage.ToString();
+        stage == Stage.P
+            ? (Loc.Current == UiLanguage.Ru ? "Р" : "H")
+            : stage.ToString();
 
     public static int Rank(this Stage stage) => stage switch
     {

@@ -52,7 +52,7 @@ public static class Loc
         Add("Показать календарь", "Show calendar");
         Add("Переключить на английский", "Switch to English");
         Add("Переключить на русский", "Switch to Russian");
-        Add("Р", "P");
+        Add("Р", "H");
         Add("М", "M");
         Add("О", "O");
         Add("Н", "N");
@@ -120,7 +120,7 @@ public static class Loc
         Add("Жизни 0", "Lives 0");
         Add("Жизни 1", "Lives 1");
         Add("Жизни 2", "Lives 2");
-        Add("Этап Р", "Stage P");
+        Add("Этап Р", "Stage H");
         Add("Этап T", "Stage T");
         Add("Этап S", "Stage S");
         Add("Этап ST", "Stage ST");

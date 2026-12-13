@@ -98,9 +98,9 @@ internal static partial class Program
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("default UI language is not Russian");
 
-        // The single toggle names the language it switches to.
-        if (!Equals(languageButton.Content, "EN"))
-            throw new Exception("language toggle does not offer English");
+        // The single toggle names the language that is active right now.
+        if (!Equals(languageButton.Content, "RU"))
+            throw new Exception("language toggle does not show the active language");
 
         languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
@@ -111,8 +111,8 @@ internal static partial class Program
         if (!Equals(newButton.Content, "New session"))
             throw new Exception("button content is not translated");
 
-        if (!Equals(languageButton.Content, "RU"))
-            throw new Exception("language toggle does not offer Russian after switching");
+        if (!Equals(languageButton.Content, "EN"))
+            throw new Exception("language toggle does not follow the English switch");
 
         if (!Equals(languageButton.ToolTip, "Switch to Russian"))
             throw new Exception("language toggle tooltip is not translated");
@@ -126,8 +126,8 @@ internal static partial class Program
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("Russian UI language is not restored");
 
-        if (!Equals(languageButton.Content, "EN"))
-            throw new Exception("language toggle does not offer English after switching back");
+        if (!Equals(languageButton.Content, "RU"))
+            throw new Exception("language toggle does not follow the Russian switch");
     }
 
     private static void CheckAnalyticsLetters(Window window)
@@ -135,7 +135,7 @@ internal static partial class Program
         Loc.SetLanguage(UiLanguage.En);
         Pump(window);
 
-        AssertChartLetters(window, "Stages", "P", "T", "S", "ST");
+        AssertChartLetters(window, "Stages", "H", "T", "S", "ST");
         AssertChartLetters(window, "Causes of lost lives", "M", "O", "N");
 
         // Chart labels are painted, so a live language switch has to rebuild them.
@@ -148,7 +148,7 @@ internal static partial class Program
         Loc.SetLanguage(UiLanguage.En);
         Pump(window);
 
-        AssertChartLetters(window, "Stages", "P", "T", "S", "ST");
+        AssertChartLetters(window, "Stages", "H", "T", "S", "ST");
 
         Loc.SetLanguage(UiLanguage.Ru);
         Pump(window);

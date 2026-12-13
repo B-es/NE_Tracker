@@ -61,8 +61,8 @@ public partial class MainWindow
     {
         var englishActive = Loc.Current == UiLanguage.En;
 
-        // The single button always names the language it switches to.
-        LanguageButton.Content = englishActive ? "RU" : "EN";
+        // The button names the language that is active right now.
+        LanguageButton.Content = englishActive ? "EN" : "RU";
         LanguageButton.ToolTip = Loc.Tr(
             englishActive ? "Переключить на русский" : "Переключить на английский");
     }

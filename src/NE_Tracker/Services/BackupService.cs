@@ -140,7 +140,9 @@ public sealed class BackupService
     };
 
     private static string StageText(string stage) =>
-        stage == "P" && Loc.Current == UiLanguage.Ru ? "Р" : stage;
+        stage == "P"
+            ? (Loc.Current == UiLanguage.Ru ? "Р" : "H")
+            : stage;
 
     private static string CauseText(string value)
     {
