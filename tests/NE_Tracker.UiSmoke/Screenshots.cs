@@ -127,6 +127,14 @@ internal static partial class Program
 
         Directory.CreateDirectory(target);
 
+        if (string.Equals(
+                Environment.GetEnvironmentVariable("NE_TRACKER_SCREENSHOT_LANG"),
+                "en",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            Loc.SetLanguage(UiLanguage.En);
+        }
+
         var paths = new AppPaths();
         var sessions = new SessionService(repository);
         var attempts = new AttemptService(repository);

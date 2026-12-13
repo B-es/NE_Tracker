@@ -10,23 +10,23 @@ The current version is **C#/WPF (.NET Framework 4.8)**. The Python version is ke
 
 | Main window | Session history |
 |---|---|
-| ![Main window](docs/screenshots/main.png) | ![History](docs/screenshots/history.png) |
+| ![Main window](docs/screenshots/en/main.png) | ![History](docs/screenshots/en/history.png) |
 
 | Analytics | Hotkey settings |
 |---|---|
-| ![Analytics](docs/screenshots/analytics.png) | ![Hotkeys](docs/screenshots/hotkeys.png) |
+| ![Analytics](docs/screenshots/en/analytics.png) | ![Hotkeys](docs/screenshots/en/hotkeys.png) |
 
 ## Features
 
 - start and stop the timer with `NumPad 0`; `Enter` only starts the timer;
 - `NumPad .` disables the global key listener;
 - every hotkey is rebindable in the **Hotkey settings** window;
-- Russian and English UI, switched by the EN/RU button;
+- Russian and English UI, switched by the RU and EN buttons;
 - stage, extra lives and cause chain are registered from the numpad;
 - local SQLite database with WAL and transactions;
 - session and attempt history, inactive sessions can be deleted;
 - automatic backup after each session plus manual export;
-- export all sessions and attempts to CSV for Excel;
+- export all sessions and attempts to CSV for Excel, both from the main window and from the history window;
 - native WPF analytics: durations, stages, lives, causes and session comparison;
 - dark theme, application and window icons.
 
