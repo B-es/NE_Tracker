@@ -2,6 +2,8 @@
 
 Компактный Windows-трекер сессий и попыток на третьем чекпоинте Ending E в NieR: Automata.
 
+**Русский** · [English](README.en.md)
+
 Актуальная версия — **C#/WPF (.NET Framework 4.8)**. Python-версия сохранена только как reference в `archive/python-v0.1.0` и не развивается.
 
 ## Скриншоты
