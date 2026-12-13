@@ -29,6 +29,10 @@ internal static partial class Program
         var history = new HistoryWindow(repository, new SessionService(repository), backups, owner);
         history.Show();
         Pump(history);
+
+        if (!HasButton(history, "Export CSV"))
+            throw new Exception("history window has no CSV export button");
+
         CheckNoRussian(history, "history");
         history.Close();
 
@@ -40,6 +44,23 @@ internal static partial class Program
 
         owner.Close();
         Loc.SetLanguage(UiLanguage.Ru);
+    }
+
+    private static bool HasButton(DependencyObject node, string content)
+    {
+        if (node is Button button && Equals(button.Content, content))
+            return true;
+
+        if (node is not Visual)
+            return false;
+
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+        {
+            if (HasButton(VisualTreeHelper.GetChild(node, i), content))
+                return true;
+        }
+
+        return false;
     }
 
     private static void CheckNoRussian(Window window, string name)

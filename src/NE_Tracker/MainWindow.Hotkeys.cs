@@ -56,7 +56,7 @@ public partial class MainWindow
     }
 
     private void UpdateLanguageButton() =>
-        LanguageButton.Content = Loc.Current == UiLanguage.En ? "RU" : "EN";
+        LanguageButton.Content = Loc.Current == UiLanguage.En ? "EN" : "RU";
 
     private void Language_Click(object sender, RoutedEventArgs e)
     {

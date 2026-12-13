@@ -99,8 +99,8 @@ internal static partial class Program
         languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
 
-        if (Equals(languageButton.Content, "EN"))
-            throw new Exception("language button did not switch");
+        if (Equals(languageButton.Content, "RU"))
+            throw new Exception("language button does not show the active language");
 
         if (sessionText.Text != "No active session")
             throw new Exception("English UI language is not applied");
