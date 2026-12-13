@@ -244,7 +244,7 @@ public static class Loc
         calendar.Template = template;
     }
 
-    private static T FindChild<T>(DependencyObject node, string name)
+    private static T? FindChild<T>(DependencyObject node, string name)
         where T : FrameworkElement
     {
         if (node is T typed && typed.Name == name)

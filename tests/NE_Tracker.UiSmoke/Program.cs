@@ -88,6 +88,7 @@ internal static partial class Program
             CheckLineChartHover();
             CheckScrollBar();
             CheckHotkeys();
+            CheckRawInputHotkeys();
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(800) };
             timer.Tick += (_, _) => { timer.Stop(); window.Close(); app.Shutdown(); };
             timer.Start();
@@ -357,6 +358,37 @@ internal static partial class Program
 
         if (broken.Validate() is null)
             throw new Exception("duplicate timer keys are not rejected");
+    }
+
+    private static void CheckRawInputHotkeys()
+    {
+        var window = new Window
+        {
+            Width = 240,
+            Height = 120,
+            ShowInTaskbar = false,
+            WindowStartupLocation = WindowStartupLocation.CenterScreen,
+            Title = "raw input probe"
+        };
+
+        window.Show();
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+
+        var manager = new HotkeyManager();
+        manager.Attach(window);
+        manager.SetBindings(new Dictionary<int, HotkeyAction>
+        {
+            [HotkeySettings.VkNumpad0] = HotkeyAction.Timer
+        });
+
+        if (!manager.SetEnabled(true))
+            throw new Exception("raw input listener could not start");
+
+        if (!manager.SetEnabled(false))
+            throw new Exception("raw input listener could not stop");
+
+        manager.Shutdown();
+        window.Close();
     }
 
     private static void CheckDateFilter(Window window)
