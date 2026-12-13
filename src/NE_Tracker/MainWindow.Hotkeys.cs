@@ -67,7 +67,12 @@ public partial class MainWindow
     {
         UpdateLanguageButton();
         UpdateHotkeyHints();
-        Loc.Apply(this);
+        UpdateSessionText();
+
+        if (_controller?.Phase == AttemptPhase.Registering)
+            ShowRegistration();
+        else
+            Loc.Apply(this);
     }
 
     private void HotkeySettings_Click(object sender, RoutedEventArgs e)

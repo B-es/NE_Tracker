@@ -39,12 +39,12 @@ public partial class AnalyticsWindow
                 attempt.DurationS,
                 $"#{i + 1}",
                 StageBrush(attempt.Stage),
-                $"Этап {attempt.Stage.Label()}"));
+                $"{Loc.Tr("Этап")} {attempt.Stage.Label()}"));
         }
 
         line.SetData(
             points,
-            "Длительность попыток, секунды");
+            Loc.Tr("Длительность попыток, секунды"));
 
         ContentPanel.Children.Add(line);
 
@@ -57,32 +57,32 @@ public partial class AnalyticsWindow
         };
 
         row.Children.Add(Bar(
-            "Этапы",
+            Loc.Tr("Этапы"),
             new[]
             {
                 new BarItem(
-                    "Р",
+                    Stage.P.Label(),
                     snapshot.Attempts.Count(a => a.Stage == Stage.P),
                     StageBrush(Stage.P)),
 
                 new BarItem(
-                    "T",
+                    Stage.T.Label(),
                     snapshot.Attempts.Count(a => a.Stage == Stage.T),
                     StageBrush(Stage.T)),
 
                 new BarItem(
-                    "S",
+                    Stage.S.Label(),
                     snapshot.Attempts.Count(a => a.Stage == Stage.S),
                     StageBrush(Stage.S)),
 
                 new BarItem(
-                    "ST",
+                    Stage.ST.Label(),
                     snapshot.Attempts.Count(a => a.Stage == Stage.ST),
                     StageBrush(Stage.ST))
             }));
 
         row.Children.Add(Bar(
-            "Доп. жизни",
+            Loc.Tr("Доп. жизни"),
             new[]
             {
                 new BarItem(

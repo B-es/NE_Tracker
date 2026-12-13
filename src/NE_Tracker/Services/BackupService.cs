@@ -139,18 +139,21 @@ public sealed class BackupService
         _ => status
     };
 
-    private static string StageText(string stage) => stage == "P" ? "Р" : stage;
+    private static string StageText(string stage) =>
+        stage == "P" && Loc.Current == UiLanguage.Ru ? "Р" : stage;
 
     private static string CauseText(string value)
     {
         if (string.IsNullOrEmpty(value))
             return string.Empty;
 
+        var english = Loc.Current == UiLanguage.En;
+
         var causes = value.Select(c => c switch
         {
-            'M' => "М",
-            'O' => "О",
-            'N' => "Н",
+            'M' => english ? "M" : "М",
+            'O' => english ? "O" : "О",
+            'N' => english ? "N" : "Н",
             _ => c.ToString()
         });
 

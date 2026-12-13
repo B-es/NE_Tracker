@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Markup;
 using System.Windows.Media;
+using NeTracker.Themes;
 
 namespace NeTracker;
 
@@ -39,6 +42,22 @@ public static class Loc
         Add("Клавиши выкл", "Keys off");
         Add("Настройка клавиш", "Configure keys");
         Add("Глобальные клавиши", "Global keys");
+        Add("01  ЭТАП", "01  STAGE");
+        Add("02  ЖИЗНИ", "02  LIVES");
+        Add("03  ПРИЧИНЫ", "03  CAUSES");
+        Add("АНАЛИЗ", "ANALYSIS");
+        Add("АРХИВ", "ARCHIVE");
+        Add("С", "FROM");
+        Add("ПО", "TO");
+        Add("Показать календарь", "Show calendar");
+        Add("Р", "P");
+        Add("М", "M");
+        Add("О", "O");
+        Add("Н", "N");
+        Add("попыток:", "attempts:");
+        Add("Цепочка подтверждена", "Chain confirmed");
+        Add("Регистрация", "Registration");
+        Add("Сколько дополнительных жизней?", "How many extra lives?");
         Add("ТЕКУЩАЯ ПОПЫТКА", "CURRENT ATTEMPT");
         Add("ОСТАНОВЛЕН", "STOPPED");
         Add("ИДЁТ", "RUNNING");
@@ -187,6 +206,9 @@ public static class Loc
             return;
 
         Current = language;
+        CultureInfo.DefaultThreadCurrentUICulture =
+            CultureInfo.CurrentUICulture =
+                new CultureInfo(language == UiLanguage.En ? "en-US" : "ru-RU");
         Save();
         ApplyAll();
         LanguageChanged?.Invoke();
@@ -213,6 +235,8 @@ public static class Loc
 
         try
         {
+            window.Language = XmlLanguage.GetLanguage(
+                Current == UiLanguage.En ? "en-US" : "ru-RU");
             ApplyNode(window);
         }
         catch (InvalidOperationException)
@@ -232,6 +256,11 @@ public static class Loc
 
     private static void ApplyNode(DependencyObject node)
     {
+        // Grid definitions and other logical-only objects are not visuals and
+        // cannot be walked with VisualTreeHelper.
+        if (node is not Visual)
+            return;
+
         switch (node)
         {
             case Window window:
@@ -245,6 +274,12 @@ public static class Loc
                 break;
             case TextBlock block when !string.IsNullOrEmpty(block.Text):
                 block.Text = Tr(block.Text);
+                break;
+            case DatePicker picker:
+                var hint = DateInput.GetHint(picker);
+
+                if (!string.IsNullOrEmpty(hint))
+                    DateInput.SetHint(picker, Tr(hint));
                 break;
             case DataGrid grid:
                 foreach (var column in grid.Columns)

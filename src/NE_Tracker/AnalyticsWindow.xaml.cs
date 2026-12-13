@@ -40,5 +40,6 @@ public partial class AnalyticsWindow : Window
 
         RenderKpi(snapshot);
         RenderContent(snapshot);
+        Loc.Apply(this);
     }
 }

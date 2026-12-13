@@ -21,9 +21,9 @@ public partial class AnalyticsWindow
         chart.SetData(
             new[]
             {
-                new BarItem("М", CountCause(snapshot, 'M'), accent),
-                new BarItem("О", CountCause(snapshot, 'O'), accent),
-                new BarItem("Н", CountCause(snapshot, 'N'), accent)
+                new BarItem(Cause.M.Label(), CountCause(snapshot, 'M'), accent),
+                new BarItem(Cause.O.Label(), CountCause(snapshot, 'O'), accent),
+                new BarItem(Cause.N.Label(), CountCause(snapshot, 'N'), accent)
             },
             Loc.Tr("Причины потери жизней"));
 

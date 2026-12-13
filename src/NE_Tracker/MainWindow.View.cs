@@ -22,6 +22,7 @@ public partial class MainWindow
     {
         GamePanel.Visibility = Visibility.Visible;
         RegistrationPanel.Visibility = Visibility.Collapsed;
+        Loc.Apply(this);
     }
 
     private void ShowRegistration()
@@ -39,7 +40,7 @@ public partial class MainWindow
                 ? "—"
                 : CauseSequence.ToDisplay(_controller.Draft.CauseSequence);
 
-        RegistrationTitle.Text = _controller.Step switch
+        RegistrationTitle.Text = Loc.Tr(_controller.Step switch
         {
             RegistrationStep.Stage => "Выберите этап",
             RegistrationStep.Lives => "Сколько дополнительных жизней?",
@@ -48,11 +49,12 @@ public partial class MainWindow
                     ? "Цепочка подтверждена"
                     : "Введите причины",
             _ => "Регистрация"
-        };
+        });
 
         SetStep(_controller.Step);
         UpdateSelectionHighlights();
         SaveButton.IsEnabled = _controller.CanSave;
+        Loc.Apply(this);
     }
 
     private void SetStep(RegistrationStep? step)
@@ -111,7 +113,7 @@ public partial class MainWindow
 
         var running = _controller.Phase == AttemptPhase.Running;
 
-        StateText.Text = running ? "ИДЁТ" : "ОСТАНОВЛЕН";
+        StateText.Text = Loc.Tr(running ? "ИДЁТ" : "ОСТАНОВЛЕН");
         StateText.Foreground = (Brush)FindResource(
             running ? "AccentBrush" : "MutedBrush");
 

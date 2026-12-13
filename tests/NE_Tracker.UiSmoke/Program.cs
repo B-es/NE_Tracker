@@ -24,6 +24,7 @@ internal static partial class Program
     {
         try
         {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
             SQLitePCL.Batteries_V2.Init();
             var root = Path.Combine(Path.GetTempPath(), "ne_tracker_ui_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(root);
@@ -62,6 +63,7 @@ internal static partial class Program
             var ringBottom = ringY + timerRing.ActualHeight;
             Console.WriteLine($"layout: timer_bottom={ringBottom:0.0} button_top={buttonY:0.0}");
             if (buttonY < ringBottom) throw new Exception("action buttons overlap the timer");
+            CheckEnglishWindows(repository, database);
             main.Close();
 
             var owner = new Window { Width = 1, Height = 1, ShowInTaskbar = false };
@@ -88,17 +90,25 @@ internal static partial class Program
     private static void CheckLocalization(Window window)
     {
         var sessionText = (TextBlock)window.FindName("SessionText")!;
+        var languageButton = (Button)window.FindName("LanguageButton")!;
+        var newButton = (Button)window.FindName("NewButton")!;
 
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("default UI language is not Russian");
 
-        Loc.SetLanguage(UiLanguage.En);
+        languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
+
+        if (Equals(languageButton.Content, "EN"))
+            throw new Exception("language button did not switch");
 
         if (sessionText.Text != "No active session")
             throw new Exception("English UI language is not applied");
 
-        Loc.SetLanguage(UiLanguage.Ru);
+        if (!Equals(newButton.Content, "New session"))
+            throw new Exception("button content is not translated");
+
+        languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
 
         if (sessionText.Text != "Нет активной сессии")

@@ -59,6 +59,7 @@ public partial class HistoryWindow : Window
         });
 
         AttemptsGrid.ItemsSource = null;
+        Loc.Apply(this);
     }
 
     private void Sessions_SelectionChanged(
@@ -81,5 +82,7 @@ public partial class HistoryWindow : Window
                         : "—",
                 Duration = TimeUtil.FormatDuration(attempt.DurationS)
             });
+
+        Loc.Apply(this);
     }
 }

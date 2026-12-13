@@ -6,9 +6,9 @@ public static class CauseInfo
 {
     public static string Label(this Cause cause) => cause switch
     {
-        Cause.M => "М",
-        Cause.O => "О",
-        Cause.N => "Н",
+        Cause.M => Loc.Current == UiLanguage.En ? "M" : "М",
+        Cause.O => Loc.Current == UiLanguage.En ? "O" : "О",
+        Cause.N => Loc.Current == UiLanguage.En ? "N" : "Н",
         _ => cause.ToString(),
     };
 

@@ -69,9 +69,7 @@ public partial class MainWindow : Window
     private void RefreshSession(bool enableListener)
     {
         _session = _sessionService.ActiveSession();
-        SessionText.Text = _session is null
-            ? "Нет активной сессии"
-            : $"Сессия #{_session.Id} · {TimeUtil.FormatDateTime(_session.StartedAt)} · попыток: {_repository.AttemptCount(_session.Id)}";
+        UpdateSessionText();
         NewButton.Visibility = _session is null ? Visibility.Visible : Visibility.Collapsed;
         FinishButton.Visibility = _session is null ? Visibility.Collapsed : Visibility.Visible;
         ListenerButton.IsEnabled = _session is not null;
@@ -91,5 +89,15 @@ public partial class MainWindow : Window
         SetListenerButton();
         ShowGame();
         ConfigureHotkeys();
+        Loc.Apply(this);
+    }
+
+    private void UpdateSessionText()
+    {
+        SessionText.Text = _session is null
+            ? Loc.Tr("Нет активной сессии")
+            : $"{Loc.Tr("Сессия")} #{_session.Id} · " +
+              $"{TimeUtil.FormatDateTime(_session.StartedAt)} · " +
+              $"{Loc.Tr("попыток:")} {_repository.AttemptCount(_session.Id)}";
     }
 }

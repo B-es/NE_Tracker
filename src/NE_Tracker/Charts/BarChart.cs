@@ -116,7 +116,7 @@ public sealed partial class BarChart : FrameworkElement
             return;
 
         var text = CreateText(
-            Caption,
+            Loc.Tr(Caption),
             12,
             TextBrush,
             FontWeights.SemiBold);

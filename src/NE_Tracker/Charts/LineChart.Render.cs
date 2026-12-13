@@ -40,7 +40,7 @@ public sealed partial class LineChart
         if (!string.IsNullOrWhiteSpace(Caption))
         {
             var title = new FormattedText(
-                Caption,
+                Loc.Tr(Caption),
                 CultureInfo.CurrentCulture,
                 FlowDirection.LeftToRight,
                 new Typeface(

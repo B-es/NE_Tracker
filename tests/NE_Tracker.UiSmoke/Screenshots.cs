@@ -1,6 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Text;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -11,6 +16,87 @@ using NeTracker.Services;
 
 internal static partial class Program
 {
+    private static void CheckEnglishWindows(Repository repository, Database database)
+    {
+        Loc.SetLanguage(UiLanguage.En);
+        File.Delete(Path.Combine(Path.GetTempPath(), "ne_tracker_untranslated.txt"));
+
+        var paths = new AppPaths();
+        var backups = new BackupService(database, paths);
+        var owner = new Window { Width = 1, Height = 1, ShowInTaskbar = false };
+        owner.Show();
+
+        var history = new HistoryWindow(repository, new SessionService(repository), backups, owner);
+        history.Show();
+        Pump(history);
+        CheckNoRussian(history, "history");
+        history.Close();
+
+        var analytics = new AnalyticsWindow(repository, owner);
+        analytics.Show();
+        Pump(analytics);
+        CheckNoRussian(analytics, "analytics");
+        analytics.Close();
+
+        owner.Close();
+        Loc.SetLanguage(UiLanguage.Ru);
+    }
+
+    private static void CheckNoRussian(Window window, string name)
+    {
+        var leftovers = new List<string>();
+        CollectText(window, leftovers);
+
+        var bad = leftovers
+            .Where(text => Regex.IsMatch(text, "[А-Яа-яЁё]"))
+            .Distinct()
+            .ToList();
+
+        if (bad.Count > 0)
+        {
+            var dump = Path.Combine(Path.GetTempPath(), "ne_tracker_untranslated.txt");
+            File.AppendAllText(
+                dump,
+                name + ":\r\n" + string.Join("\r\n", bad) + "\r\n\r\n",
+                Encoding.UTF8);
+
+            throw new Exception($"{name} has {bad.Count} untranslated strings, see {dump}");
+        }
+    }
+
+    private static void CollectText(DependencyObject node, List<string> text)
+    {
+        switch (node)
+        {
+            case DataGrid grid:
+                foreach (var column in grid.Columns)
+                {
+                    if (column.Header is string header)
+                        text.Add(header);
+                }
+
+                return; // grid cells contain user data
+
+            case TextBlock block when !string.IsNullOrWhiteSpace(block.Text):
+                text.Add(block.Text);
+                break;
+
+            case ContentControl content when content.Content is string value:
+                text.Add(value);
+                break;
+
+            case Window window when !string.IsNullOrWhiteSpace(window.Title):
+                text.Add(window.Title);
+                break;
+        }
+
+        if (node is not Visual)
+            return;
+
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+            CollectText(VisualTreeHelper.GetChild(node, i), text);
+    }
+
     private static void CaptureScreens(Repository repository, Database database)
     {
         var target = Environment.GetEnvironmentVariable("NE_TRACKER_SCREENSHOT_DIR");
