@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Markup;
 using System.Windows.Media;
 using NeTracker.Themes;
@@ -199,6 +200,64 @@ public static class Loc
         {
             Current = UiLanguage.Ru;
         }
+
+        // The calendar and date pickers format month and day names from the
+        // culture of the thread, not from the window language.
+        ApplyCulture();
+    }
+
+    private static void ApplyCulture()
+    {
+        // en-GB keeps English month names with the dd/MM/yyyy date order the
+        // date entry mask expects.
+        var culture = new CultureInfo(
+            Current == UiLanguage.En ? "en-GB" : "ru-RU");
+
+        CultureInfo.DefaultThreadCurrentCulture =
+            CultureInfo.CurrentCulture =
+                culture;
+        CultureInfo.DefaultThreadCurrentUICulture =
+            CultureInfo.CurrentUICulture =
+                culture;
+    }
+
+    private static bool _refreshCalendars;
+
+    /// <summary>
+    /// Month and day names are baked into the calendar template when it is
+    /// applied, so a language switch has to rebuild the popup calendar.
+    /// </summary>
+    private static void RefreshCalendar(DatePicker picker)
+    {
+        var popup = FindChild<Popup>(picker, "PART_Popup");
+
+        if (popup?.Child is not System.Windows.Controls.Calendar calendar)
+            return;
+
+        var template = calendar.Template;
+
+        if (template is null)
+            return;
+
+        calendar.Template = null;
+        calendar.Template = template;
+    }
+
+    private static T FindChild<T>(DependencyObject node, string name)
+        where T : FrameworkElement
+    {
+        if (node is T typed && typed.Name == name)
+            return typed;
+
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+        {
+            var found = FindChild<T>(VisualTreeHelper.GetChild(node, i), name);
+
+            if (found != null)
+                return found;
+        }
+
+        return null;
     }
 
     public static void Toggle() =>
@@ -210,11 +269,28 @@ public static class Loc
             return;
 
         Current = language;
+        var culture = new CultureInfo(
+            language == UiLanguage.En ? "en-GB" : "ru-RU");
+
         CultureInfo.DefaultThreadCurrentUICulture =
             CultureInfo.CurrentUICulture =
-                new CultureInfo(language == UiLanguage.En ? "en-US" : "ru-RU");
+                culture;
+        CultureInfo.DefaultThreadCurrentCulture =
+            CultureInfo.CurrentCulture =
+                culture;
         Save();
-        ApplyAll();
+
+        _refreshCalendars = true;
+
+        try
+        {
+            ApplyAll();
+        }
+        finally
+        {
+            _refreshCalendars = false;
+        }
+
         LanguageChanged?.Invoke();
     }
 
@@ -240,7 +316,12 @@ public static class Loc
         try
         {
             window.Language = XmlLanguage.GetLanguage(
-                Current == UiLanguage.En ? "en-US" : "ru-RU");
+                Current == UiLanguage.En ? "en-GB" : "ru-RU");
+
+            // The toggle names the language that is active right now; keep it in
+            // sync even when the label is updated by a late tree walk.
+            if (window.FindName("LanguageButton") is Button languageButton)
+                languageButton.Content = Current == UiLanguage.En ? "EN" : "RU";
 
             ApplyNode(window);
         }
@@ -285,6 +366,10 @@ public static class Loc
 
                 if (!string.IsNullOrEmpty(hint))
                     DateInput.SetHint(picker, Tr(hint));
+
+                if (_refreshCalendars)
+                    RefreshCalendar(picker);
+
                 break;
             case DataGrid grid:
                 foreach (var column in grid.Columns)

@@ -72,6 +72,7 @@ internal static partial class Program
             var window = new AnalyticsWindow(repository, owner);
             window.Show();
             CheckDateFilter(window);
+            CheckCalendarLanguage(window);
             CheckAnalyticsLetters(window);
             CheckLineChartHover();
             CheckScrollBar();
@@ -128,6 +129,69 @@ internal static partial class Program
 
         if (!Equals(languageButton.Content, "RU"))
             throw new Exception("language toggle does not follow the Russian switch");
+    }
+
+    private static void CheckCalendarLanguage(Window window)
+    {
+        var start = (DatePicker)window.FindName("StartDate");
+        start.SelectedDate = new DateTime(2026, 11, 15);
+
+        foreach (var language in new[] { UiLanguage.En, UiLanguage.Ru })
+        {
+            Loc.SetLanguage(language);
+            Pump(window);
+
+            start.IsDropDownOpen = true;
+            Pump(window);
+
+            var popup = FindByName<Popup>(start, "PART_Popup");
+            var calendar = popup?.Child as Calendar;
+            calendar?.UpdateLayout();
+            var header = Describe(FindByName<Button>(calendar, "PART_HeaderButton"));
+            var expectedHeader = language == UiLanguage.En ? "November 2026" : "Ноябрь 2026";
+
+            Console.WriteLine($"[{language}] calendar header='{header}' date='{start.Text}'");
+
+            if (header != expectedHeader)
+                throw new Exception($"calendar header in {language} is '{header}'");
+
+            start.IsDropDownOpen = false;
+            Pump(window);
+        }
+    }
+
+    private static string Describe(object element) => element switch
+    {
+        ContentControl control => control.Content is string text
+            ? text
+            : Describe(control.Content),
+        TextBlock text => text.Text,
+        string text => text,
+        null => "<null>",
+        _ => element.GetType().Name
+    };
+
+    private static T FindByName<T>(DependencyObject root, string name)
+        where T : FrameworkElement
+    {
+        if (root is null)
+            return null;
+
+        if (root is T typed && typed.Name == name)
+            return typed;
+
+        if (root is not Visual visual)
+            return null;
+
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(visual); i++)
+        {
+            var found = FindByName<T>(VisualTreeHelper.GetChild(visual, i), name);
+
+            if (found != null)
+                return found;
+        }
+
+        return null;
     }
 
     private static void CheckAnalyticsLetters(Window window)
