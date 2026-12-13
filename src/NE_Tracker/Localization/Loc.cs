@@ -44,6 +44,15 @@ public static class Loc
         Add("Клавиши выкл", "Keys off");
         Add("Настройка клавиш", "Configure keys");
         Add("Глобальные клавиши", "Global keys");
+        Add("Перезапустить от администратора", "Restart as administrator");
+        Add(
+            "Нужно для игры, запущенной от администратора.",
+            "Needed for a game running as administrator.");
+        Add(
+            "Windows не передаёт клавиши приложению с меньшими правами, чем у активного окна.",
+            "Windows does not pass keystrokes to an app with fewer rights than the focused window.");
+        Add("Не удалось определить путь к NE_Tracker.", "Could not resolve the NE_Tracker path.");
+        Add("Не удалось перезапустить с правами администратора: {0}", "Could not restart as administrator: {0}");
         Add("01  ЭТАП", "01  STAGE");
         Add("02  ЖИЗНИ", "02  LIVES");
         Add("03  ПРИЧИНЫ", "03  CAUSES");

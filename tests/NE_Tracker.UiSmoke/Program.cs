@@ -160,6 +160,25 @@ internal static partial class Program
 
         if (!Render(languageButton).SequenceEqual(ruPixels))
             throw new Exception("language toggle pixels did not return to the Russian caption");
+
+        var elevationBar = (FrameworkElement)window.FindName("ElevationBar");
+        var elevated = new System.Security.Principal.WindowsPrincipal(
+                System.Security.Principal.WindowsIdentity.GetCurrent())
+            .IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+
+        if ((elevationBar.Visibility == Visibility.Visible) == elevated)
+            throw new Exception("elevation hint does not match the process rights");
+
+        Console.WriteLine($"layout: elevation_bar={elevationBar.ActualHeight:0.0}");
+
+        if (elevationBar.Visibility == Visibility.Visible)
+        {
+            var hint = new List<string>();
+            CollectText(elevationBar, hint);
+
+            if (!hint.Any(text => text.Contains("администратор")))
+                throw new Exception("elevation hint has no explanation");
+        }
     }
 
     private static byte[] Render(FrameworkElement element)

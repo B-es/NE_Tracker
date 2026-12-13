@@ -31,6 +31,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         WindowTheme.Apply(this);
+        UpdateElevationBar();
         _repository = repository;
         _sessionService = sessions;
         _attemptService = attempts;
