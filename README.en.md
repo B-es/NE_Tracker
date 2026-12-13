@@ -39,6 +39,8 @@ Ready builds:
 
 Requires **.NET Framework 4.8**, which ships with Windows 10/11. Python, Streamlit and Node.js are not needed.
 
+The app runs **as administrator** (a UAC prompt on start). This is a Windows requirement: when a game runs elevated (for example from an elevated Steam), the system does not pass keystrokes to a lower-privilege process.
+
 Data is stored in `%LOCALAPPDATA%\NE_Tracker`. If an empty `portable.txt` sits next to `NE_Tracker.exe`, the database and backups go to the local `data` folder instead.
 
 ## Building
