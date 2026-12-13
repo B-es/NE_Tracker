@@ -90,17 +90,15 @@ internal static partial class Program
     private static void CheckLocalization(Window window)
     {
         var sessionText = (TextBlock)window.FindName("SessionText")!;
-        var languageButton = (Button)window.FindName("LanguageButton")!;
+        var ruButton = (Button)window.FindName("LanguageRuButton")!;
+        var enButton = (Button)window.FindName("LanguageEnButton")!;
         var newButton = (Button)window.FindName("NewButton")!;
 
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("default UI language is not Russian");
 
-        languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        enButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
-
-        if (Equals(languageButton.Content, "RU"))
-            throw new Exception("language button does not show the active language");
 
         if (sessionText.Text != "No active session")
             throw new Exception("English UI language is not applied");
@@ -108,15 +106,17 @@ internal static partial class Program
         if (!Equals(newButton.Content, "New session"))
             throw new Exception("button content is not translated");
 
-        System.Threading.Thread.Sleep(600);
-        languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (enButton.Style is null)
+            throw new Exception("EN button is not highlighted");
+
+        ruButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
 
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("Russian UI language is not restored");
 
-        if (!Equals(languageButton.Content, "RU"))
-            throw new Exception("language button did not return to RU");
+        if (ruButton.Style is null)
+            throw new Exception("RU button is not highlighted");
     }
 
     private static void CheckHotkeys()

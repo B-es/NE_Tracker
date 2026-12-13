@@ -240,9 +240,6 @@ public static class Loc
             window.Language = XmlLanguage.GetLanguage(
                 Current == UiLanguage.En ? "en-US" : "ru-RU");
 
-            if (window.FindName("LanguageButton") is Button languageButton)
-                languageButton.Content = Current == UiLanguage.En ? "EN" : "RU";
-
             ApplyNode(window);
         }
         catch (InvalidOperationException)

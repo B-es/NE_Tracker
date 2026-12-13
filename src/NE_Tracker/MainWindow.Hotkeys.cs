@@ -55,28 +55,31 @@ public partial class MainWindow
             $"{HotkeySettings.KeyName(settings[HotkeyAction.Backspace])} — {Loc.Tr("удалить")}";
     }
 
-    private DateTime _lastLanguageToggle = DateTime.MinValue;
-
-    private void UpdateLanguageButton() =>
-        LanguageButton.Content = Loc.Current == UiLanguage.En ? "EN" : "RU";
-
-    private void Language_Click(object sender, RoutedEventArgs e)
+    private void UpdateLanguageButtons()
     {
-        var now = DateTime.UtcNow;
+        var accent = (Style)FindResource("AccentButton");
 
-        // A single physical click can arrive twice through the button's input
-        // pipeline; ignore the duplicate so the language really flips once.
-        if ((now - _lastLanguageToggle).TotalMilliseconds < 500)
-            return;
+        LanguageRuButton.Style = Loc.Current == UiLanguage.Ru ? accent : null;
+        LanguageEnButton.Style = Loc.Current == UiLanguage.En ? accent : null;
+    }
 
-        _lastLanguageToggle = now;
-        Loc.Toggle();
-        UpdateLanguageButton();
+    private void LanguageRu_Click(object sender, RoutedEventArgs e) =>
+        ApplyLanguage(UiLanguage.Ru);
+
+    private void LanguageEn_Click(object sender, RoutedEventArgs e) =>
+        ApplyLanguage(UiLanguage.En);
+
+    private void ApplyLanguage(UiLanguage language)
+    {
+        if (Loc.Current != language)
+            Loc.SetLanguage(language);
+
+        UpdateLanguageButtons();
     }
 
     private void OnLanguageChanged()
     {
-        UpdateLanguageButton();
+        UpdateLanguageButtons();
         UpdateHotkeyHints();
         UpdateSessionText();
 
