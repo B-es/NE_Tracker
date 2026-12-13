@@ -61,6 +61,8 @@ public partial class MainWindow
     private void Language_Click(object sender, RoutedEventArgs e)
     {
         Loc.Toggle();
+        UpdateLanguageButton();
+        LanguageButton.InvalidateVisual();
     }
 
     private void OnLanguageChanged()
