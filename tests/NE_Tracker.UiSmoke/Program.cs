@@ -111,11 +111,11 @@ internal static partial class Program
             throw new Exception("default UI language is not Russian");
 
         // The single toggle names the language that is active right now.
-        if (!Equals(languageButton.Content, "RU"))
+        if (RenderedText(languageButton) != "RU")
             throw new Exception("language toggle does not show the active language");
 
-        if (RenderedText(languageButton) != "RU")
-            throw new Exception("language toggle caption is not rendered");
+        Pump(window);
+        var ruPixels = Render(languageButton);
 
         languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
@@ -126,11 +126,13 @@ internal static partial class Program
         if (!Equals(newButton.Content, "New session"))
             throw new Exception("button content is not translated");
 
-        if (!Equals(languageButton.Content, "EN"))
-            throw new Exception("language toggle does not follow the English switch");
-
         if (RenderedText(languageButton) != "EN")
             throw new Exception("language toggle caption is not repainted after switching to English");
+
+        Pump(window);
+
+        if (Render(languageButton).SequenceEqual(ruPixels))
+            throw new Exception("language toggle pixels are not repainted after switching to English");
 
         if (!Equals(languageButton.ToolTip, "Switch to Russian"))
             throw new Exception("language toggle tooltip is not translated");
@@ -144,11 +146,27 @@ internal static partial class Program
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("Russian UI language is not restored");
 
-        if (!Equals(languageButton.Content, "RU"))
-            throw new Exception("language toggle does not follow the Russian switch");
-
         if (RenderedText(languageButton) != "RU")
             throw new Exception("language toggle caption is not repainted after switching back");
+
+        Pump(window);
+
+        if (!Render(languageButton).SequenceEqual(ruPixels))
+            throw new Exception("language toggle pixels did not return to the Russian caption");
+    }
+
+    private static byte[] Render(FrameworkElement element)
+    {
+        var width = Math.Max(1, (int)Math.Ceiling(element.ActualWidth));
+        var height = Math.Max(1, (int)Math.Ceiling(element.ActualHeight));
+        var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(element);
+
+        var stride = width * 4;
+        var pixels = new byte[stride * height];
+        bitmap.CopyPixels(pixels, stride, 0);
+
+        return pixels;
     }
 
     private static string RenderedText(Button button)

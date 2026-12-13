@@ -60,13 +60,14 @@ public partial class MainWindow
     private void UpdateLanguageButton()
     {
         // The caption and tooltip are bound to LanguageToggle; refreshing the
-        // target keeps them correct even if a change notification is missed.
-        LanguageButton
-            .GetBindingExpression(System.Windows.Controls.ContentControl.ContentProperty)?
+        // targets and repainting keeps the caption in step with the language.
+        LanguageButtonText
+            .GetBindingExpression(System.Windows.Controls.TextBlock.TextProperty)?
             .UpdateTarget();
         LanguageButton
             .GetBindingExpression(System.Windows.FrameworkElement.ToolTipProperty)?
             .UpdateTarget();
+        LanguageButton.InvalidateVisual();
     }
 
     private void Language_Click(object sender, RoutedEventArgs e)

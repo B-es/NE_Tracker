@@ -4,7 +4,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:NeTracker.Controls"
         xmlns:app="clr-namespace:NeTracker"
-        Title="NE_Tracker"
+        Title="NE_Tracker 0.4.1"
         Icon="Assets/NE_Tracker.ico"
         Width="520"
         Height="520"
@@ -62,11 +62,13 @@
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
                 <Button x:Name="LanguageButton"
-                        Content="{Binding Source={x:Static app:LanguageToggle.Instance}, Path=Label, Mode=OneWay}"
                         ToolTip="{Binding Source={x:Static app:LanguageToggle.Instance}, Path=Tooltip, Mode=OneWay}"
                         Click="Language_Click"
                         Padding="12,8"
-                        Margin="0,0,8,0"/>
+                        Margin="0,0,8,0">
+                    <TextBlock x:Name="LanguageButtonText"
+                               Text="{Binding Source={x:Static app:LanguageToggle.Instance}, Path=Label, Mode=OneWay}"/>
+                </Button>
                 <Button x:Name="AnalyticsButton"
                         Content="Аналитика"
                         Click="Analytics_Click"

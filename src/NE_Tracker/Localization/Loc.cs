@@ -360,7 +360,9 @@ public static class Loc
                      !BindingOperations.IsDataBound(content, ContentControl.ContentProperty):
                 content.Content = Tr(text);
                 break;
-            case TextBlock block when !string.IsNullOrEmpty(block.Text):
+            case TextBlock block
+                when !string.IsNullOrEmpty(block.Text) &&
+                     !BindingOperations.IsDataBound(block, TextBlock.TextProperty):
                 block.Text = Tr(block.Text);
                 break;
             case DatePicker picker:
