@@ -21,7 +21,7 @@ The current version is **C#/WPF (.NET Framework 4.8)**. The Python version is ke
 - start and stop the timer with `NumPad 0`; `Enter` only starts the timer;
 - `NumPad .` disables the global key listener;
 - every hotkey is rebindable in the **Hotkey settings** window;
-- Russian and English UI, switched by a single toggle;
+- Russian and English UI with a single toggle whose caption shows the current language; the calendar and date formats follow the language;
 - stage, extra lives and cause chain are registered from the numpad;
 - local SQLite database with WAL and transactions;
 - session and attempt history, inactive sessions can be deleted;

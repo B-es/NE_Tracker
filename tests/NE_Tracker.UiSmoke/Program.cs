@@ -103,6 +103,12 @@ internal static partial class Program
 
     private static void CheckLocalization(Window window)
     {
+        var version = typeof(MainWindow).Assembly.GetName().Version;
+        var expectedTitle = "NE_Tracker " + (version is null ? string.Empty : version.ToString(3));
+
+        if (window.Title != expectedTitle)
+            throw new Exception($"window title is '{window.Title}', expected '{expectedTitle}'");
+
         var sessionText = (TextBlock)window.FindName("SessionText")!;
         var languageButton = (Button)window.FindName("LanguageButton")!;
         var newButton = (Button)window.FindName("NewButton")!;

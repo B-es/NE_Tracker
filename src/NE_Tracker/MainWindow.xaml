@@ -4,7 +4,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:NeTracker.Controls"
         xmlns:app="clr-namespace:NeTracker"
-        Title="NE_Tracker 0.4.1"
+        Title="NE_Tracker 0.4.2"
         Icon="Assets/NE_Tracker.ico"
         Width="520"
         Height="520"
