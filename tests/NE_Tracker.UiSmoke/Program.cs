@@ -113,6 +113,9 @@ internal static partial class Program
 
         if (sessionText.Text != "Нет активной сессии")
             throw new Exception("Russian UI language is not restored");
+
+        if (!Equals(languageButton.Content, "RU"))
+            throw new Exception("language button did not return to RU");
     }
 
     private static void CheckHotkeys()
