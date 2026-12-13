@@ -108,6 +108,7 @@ internal static partial class Program
         if (!Equals(newButton.Content, "New session"))
             throw new Exception("button content is not translated");
 
+        System.Threading.Thread.Sleep(600);
         languageButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
 
