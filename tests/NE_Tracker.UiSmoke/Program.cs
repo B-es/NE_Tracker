@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using NeTracker;
 using NeTracker.Charts;
+using NeTracker.Controls;
 using NeTracker.Data;
 using NeTracker.Hotkeys;
 using NeTracker.Services;
@@ -87,6 +88,7 @@ internal static partial class Program
             CheckCalendarLanguage(window);
             CheckAnalyticsLetters(window);
             CheckLineChartHover();
+            CheckTimerRing();
             CheckScrollBar();
             CheckHotkeys();
             CheckRawInputHotkeys();
@@ -550,11 +552,14 @@ internal static partial class Program
 
             var row = lines[1].Split(';');
 
-            if (row.Length != 10)
+            if (row.Length != 13)
                 throw new Exception($"csv export row has {row.Length} columns");
 
             if (row[3] != "завершена" || row[7] != "S" || row[9] != "М/О")
                 throw new Exception($"csv export row is wrong: {lines[1]}");
+
+            if (row[10] != "ui" || row[11] != "done" || string.IsNullOrWhiteSpace(row[12]))
+                throw new Exception($"csv export misses session details: {lines[1]}");
         }
         finally
         {
@@ -648,6 +653,55 @@ internal static partial class Program
         }
 
         return null;
+    }
+
+    private static void CheckTimerRing()
+    {
+        // 0.75 is 270 degrees: the accent must reach the left side and must not
+        // cut across the upper-left quadrant.
+        var threeQuarters = Pixels(RenderRing(0.75));
+        var left = ColorAt(threeQuarters, 200, 10, 100);
+        var upperLeft = ColorAt(threeQuarters, 200, 35, 35);
+
+        if (left.R < 150)
+            throw new Exception($"timer ring stops short of the left side: {left}");
+
+        if (upperLeft.R > 120)
+            throw new Exception($"timer ring draws an arc inside the circle: {upperLeft}");
+
+        // 0.25 is 90 degrees: the accent covers the top-right quadrant only.
+        var quarter = Pixels(RenderRing(0.25));
+        var right = ColorAt(quarter, 200, 190, 100);
+        var bottom = ColorAt(quarter, 200, 100, 190);
+
+        if (right.R < 150)
+            throw new Exception($"timer ring does not follow the circumference: {right}");
+
+        if (bottom.R > 120)
+            throw new Exception($"timer ring paints more than a quarter: {bottom}");
+    }
+
+    private static RenderTargetBitmap RenderRing(double progress)
+    {
+        var ring = new TimerRing
+        {
+            Width = 200,
+            Height = 200,
+            Progress = progress,
+            Active = true
+        };
+
+        ring.Measure(new Size(200, 200));
+        ring.Arrange(new Rect(0, 0, 200, 200));
+        ring.UpdateLayout();
+
+        return Capture(ring, 200, 200);
+    }
+
+    private static Color ColorAt(byte[] pixels, int width, int x, int y)
+    {
+        var index = (y * width + x) * 4;
+        return Color.FromRgb(pixels[index + 2], pixels[index + 1], pixels[index]);
     }
 
     private static RenderTargetBitmap Capture(Visual visual, int width, int height)

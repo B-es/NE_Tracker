@@ -140,7 +140,8 @@ public sealed class TimerRing : FrameworkElement
 
         const double startAngle = -90.0;
 
-        var endAngle = startAngle + 360.0 * Progress;
+        var sweep = 360.0 * Progress;
+        var endAngle = startAngle + sweep;
 
         var startPoint = new Point(
             center.X + radius * Math.Cos(startAngle * Math.PI / 180.0),
@@ -156,11 +157,13 @@ public sealed class TimerRing : FrameworkElement
         {
             ctx.BeginFigure(startPoint, false, false);
 
+            // More than half a turn must be the large arc, otherwise WPF picks
+            // the short way round and the segment cuts inside the circle.
             ctx.ArcTo(
                 endPoint,
                 new Size(radius, radius),
                 0,
-                false,
+                sweep > 180.0,
                 SweepDirection.Clockwise,
                 true,
                 false);

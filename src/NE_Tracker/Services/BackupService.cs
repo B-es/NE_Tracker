@@ -69,14 +69,15 @@ public sealed class BackupService
             using (var writer = new StreamWriter(temp, false, new UTF8Encoding(true)))
             {
                 writer.NewLine = "\r\n";
-                writer.WriteLine("ID сессии;Начало сессии;Конец сессии;Статус;Попытка;Начало попытки;Длительность, с;Этап;Доп. жизни;Причины");
+                writer.WriteLine("ID сессии;Начало сессии;Конец сессии;Статус;Попытка;Начало попытки;Длительность, с;Этап;Доп. жизни;Причины;Состояние до;Примечание;Сохранено");
 
                 using var connection = _database.Open(readOnly: true);
                 using var command = connection.CreateCommand();
                 command.CommandText = """
                     SELECT s.id, s.started_at, s.ended_at, s.status,
                            a.ordinal, a.started_at, a.duration_s, a.stage,
-                           a.extra_lives, a.cause_sequence
+                           a.extra_lives, a.cause_sequence,
+                           s.pre_state, s.post_note, a.saved_at
                     FROM sessions s
                     LEFT JOIN attempts a ON a.session_id = s.id
                     ORDER BY s.started_at, s.id, a.ordinal;
@@ -97,7 +98,10 @@ public sealed class BackupService
                         reader.IsDBNull(6) ? string.Empty : reader.GetInt32(6).ToString(CultureInfo.InvariantCulture),
                         reader.IsDBNull(7) ? string.Empty : StageText(reader.GetString(7)),
                         reader.IsDBNull(8) ? string.Empty : reader.GetInt32(8).ToString(CultureInfo.InvariantCulture),
-                        reader.IsDBNull(9) ? string.Empty : CauseText(reader.GetString(9))
+                        reader.IsDBNull(9) ? string.Empty : CauseText(reader.GetString(9)),
+                        reader.IsDBNull(10) ? string.Empty : reader.GetString(10),
+                        reader.IsDBNull(11) ? string.Empty : reader.GetString(11),
+                        reader.IsDBNull(12) ? string.Empty : FormatTime(reader.GetString(12))
                     };
 
                     writer.WriteLine(string.Join(";", cells.Select(Escape)));
